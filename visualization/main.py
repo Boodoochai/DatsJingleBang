@@ -37,6 +37,30 @@ def load_json_from_file(filepath: str) -> dict:
         sys.exit(1)
 
 
+# Импорт функций сохранения из отдельного модуля
+try:
+    from .game_saver import (
+        save_json_to_file,
+        save_game_sequence,
+        add_frame_to_game,
+        load_game_sequence,
+        get_game_frame_count
+    )
+except ImportError:
+    # Если запускается напрямую, используем относительный импорт
+    try:
+        from game_saver import (
+            save_json_to_file,
+            save_game_sequence,
+            add_frame_to_game,
+            load_game_sequence,
+            get_game_frame_count
+        )
+    except ImportError:
+        # Если и это не сработало, выводим предупреждение
+        print("Предупреждение: модуль game_saver не найден. Функции сохранения недоступны.")
+
+
 def create_example_frame() -> dict:
     """Создать пример кадра для тестирования"""
     return {
