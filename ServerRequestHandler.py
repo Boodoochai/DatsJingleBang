@@ -64,12 +64,13 @@ class ServerRequestHandler:
     def send_moves(self, bombers: list):
         url = f"{self.base_url}/api/move"
         # payload = {"moves": moves}
-        payload = {"bombers": bombers}
+        payload = bombers
         resp = self.session.post(url, json=payload, headers=self.headers)
 
         if resp.status_code != 200:
             print("Ошибка при отпраке move")
             print(resp.content)
+            print(bombers)
             return None
             # exit(1)
 
@@ -79,7 +80,7 @@ class ServerRequestHandler:
     def send_booster(self, booster: int):
         url = f"{self.base_url}/api/booster"
         # payload = {"moves": moves}
-        payload = {"booster": booster}
+        payload = booster
         resp = self.session.post(url, json=payload, headers=self.headers)
 
         if resp.status_code != 200:
