@@ -104,7 +104,8 @@ def start():
 
     deq = deque()
 
-    prev_boost_req = time.time()
+    prev_boost_req = time.time() - 1
+    last_move_req = time.time() - 1
 
     while True:
         if keyboard.is_pressed('q'):
@@ -112,6 +113,9 @@ def start():
             exit(0)
         print('-' * 40)
         round_st_time = time.time()
+
+        while time.time() - last_move_req < 0.51:
+            time.sleep(0.51 - (time.time() - last_move_req))
         print("Получение арены...")
         st_time = time.time()
         do_cool_stuff(deq)
@@ -183,6 +187,7 @@ def start():
         st_time = time.time()
         do_cool_stuff(deq)
         response = requester.send_moves(moves)
+        last_move_req = time.time()
         deq.append(time.time())
         clear_deq(deq)
         if response is None:
