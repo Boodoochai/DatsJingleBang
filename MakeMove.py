@@ -20,10 +20,13 @@ def make_move(game_state):
     for i in game_state['bombers']:
         random.shuffle(napr)
         random.shuffle(obstacles)
-        near = obstacles[0]
-        for j in obstacles:
-            if abs(i['pos'][0] - j[0]) + abs(i['pos'][1] - j[1]) < abs(i['pos'][0] - near[0]) + abs(i['pos'][1] - near[1]):
-                near = j
+        if len(obstacles):
+            near = obstacles[0]
+            for j in obstacles:
+                if abs(i['pos'][0] - j[0]) + abs(i['pos'][1] - j[1]) < abs(i['pos'][0] - near[0]) + abs(i['pos'][1] - near[1]):
+                    near = j
+        else:
+            near = i['pos']
         nnapr = [(abs(i['pos'][0] + j[0] - near[0]) + abs(i['pos'][1] + j[1] - near[1]), j) for j in napr]
         nnapr.sort()
         move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
