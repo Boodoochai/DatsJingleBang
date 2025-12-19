@@ -32,12 +32,8 @@ def make_move(game_state):
             nnapr.append((distance, random.randint(0, 10), j))
         nnapr.sort()
         move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
-        # Ставим бомбу если рядом есть препятствие ИЛИ враг/моб
-        if (i['bombs_available'] > 0 and 
-            i['pos'] not in bombs and 
-            (has_obstacle_nearby(i['pos'], obstacles) or 
-             has_enemy_or_mob_nearby(i['pos'], enemies, mobs))):
-            move['bombers'][-1]['bombs'].append(i['pos'])
+        # Флаг для отслеживания, был ли сделан ход
+        move_made = False
         if i['can_move']:
             for j in nnapr:
                 x = i['pos'][0] + j[2][0]
@@ -51,5 +47,13 @@ def make_move(game_state):
                     else:
                         move['bombers'][-1]['path'].append([i['pos'][0] + j[2][0], i['pos'][1]])
                         move['bombers'][-1]['path'].append([x, y])
+                    move_made = True
                     break
+        # Ставим бомбу только если был сделан ход И рядом есть препятствие ИЛИ враг/моб
+        if (move_made and 
+            i['bombs_available'] > 0 and 
+            i['pos'] not in bombs and 
+            (has_obstacle_nearby(i['pos'], obstacles) or 
+             has_enemy_or_mob_nearby(i['pos'], enemies, mobs))):
+            move['bombers'][-1]['bombs'].append(i['pos'])
     return move
