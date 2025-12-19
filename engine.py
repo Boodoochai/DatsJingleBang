@@ -128,6 +128,7 @@ def start():
 
         add_frame_to_game(arena, extract_trailing_digits(next_round_name))
 
+        logs = None
         # print("Получение логов...")
         # st_time = time.time()
         # do_cool_stuff(deq)
