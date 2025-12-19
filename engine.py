@@ -136,8 +136,6 @@ def start():
         # print(json.dumps(logs, indent=2, ensure_ascii=False))
         print('Запрос boosters занял:', time.time() - st_time, 'секунд.')
 
-        if time.time() - st_time < 0.35:
-            time.sleep(0.35 - (time.time() - st_time))
         print('Вычилсение ходов...')
         st_time = time.time()
         moves, booster = LogicHandler.do_logic(arena, logs, boosters)
