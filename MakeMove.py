@@ -25,6 +25,8 @@ def make_move(game_state):
                 nx = i['pos'][0] + j[0]
                 ny = i['pos'][1] + j[1]
                 dist = find_nearest_safe_distance([nx, ny], game_state)
+                if dist is None:
+                    dist = 100000
                 nnapr.append((dist, j))
             nnapr.sort()
             for j in nnapr:
