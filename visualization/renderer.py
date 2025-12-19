@@ -63,7 +63,7 @@ class Renderer:
         self._render_obstacles(frame.obstacles, visible_area)
         
         # Отрисовать динамические объекты только в видимой области
-        self._render_bombs(frame.bombs, visible_area)
+        self._render_bombs(frame.bombs, visible_area, frame)
         self._render_bombers(frame.bombers, visible_area)
         self._render_enemies(frame.enemies, visible_area)
         self._render_mobs(frame.mobs, visible_area)
@@ -129,7 +129,7 @@ class Renderer:
                     )
                     pygame.draw.rect(self.screen, OBSTACLE, rect)
     
-    def _render_bombs(self, bombs: list, visible_area: Tuple[int, int, int, int]) -> None:
+    def _render_bombs(self, bombs: list, visible_area: Tuple[int, int, int, int], frame: Optional[Frame] = None) -> None:
         """Отрисовать бомбы только в видимой области"""
         cell_size = self.camera.cell_size
         for bomb in bombs:
@@ -151,37 +151,64 @@ class Renderer:
             text_rect = text_surface.get_rect(center=(center_x, center_y))
             self.screen.blit(text_surface, text_rect)
             
-            # Отрисовать область взрыва (только в видимой области)
-            if bomb.range > 0:
-                for dx in range(-bomb.range, bomb.range + 1):
-                    if dx == 0:
-                        continue
-                    exp_x = x + dx
-                    if self.camera.is_position_visible(exp_x, y, visible_area):
-                        exp_screen_x, _ = self.camera.world_to_screen(exp_x, y, visible_area)
-                        exp_center_x = exp_screen_x + cell_size // 2
-                        pygame.draw.circle(
-                            self.screen,
-                            BOMB_EXPLOSION_RANGE,
-                            (exp_center_x, center_y),
-                            3,
-                            1
-                        )
+            # Отрисовать область взрыва с учетом блокировки стенами
+            # ВАЖНО: Стены блокируют взрыв, препятствия НЕ блокируют (взрыв проходит через них)
+            if bomb.range > 0 and frame:
+                # Получаем множества позиций стен и препятствий для быстрой проверки
+                walls_set = set(frame.walls)
+                obstacles_set = set(frame.obstacles)
                 
-                for dy in range(-bomb.range, bomb.range + 1):
-                    if dy == 0:
-                        continue
-                    exp_y = y + dy
-                    if self.camera.is_position_visible(x, exp_y, visible_area):
-                        _, exp_screen_y = self.camera.world_to_screen(x, exp_y, visible_area)
-                        exp_center_y = exp_screen_y + cell_size // 2
-                        pygame.draw.circle(
-                            self.screen,
-                            BOMB_EXPLOSION_RANGE,
-                            (center_x, exp_center_y),
-                            3,
-                            1
-                        )
+                # Горизонтальная линия взрыва (влево и вправо)
+                for direction in [-1, 1]:  # -1 = влево, 1 = вправо
+                    for dx in range(1, bomb.range + 1):
+                        exp_x = x + direction * dx
+                        exp_y = y
+                        
+                        # Проверяем, не заблокирована ли эта клетка стеной
+                        if (exp_x, exp_y) in walls_set:
+                            break  # Стена блокирует взрыв дальше (стена взрывается, но взрыв не проходит)
+                        
+                        # Отрисовываем взрыв на этой позиции (даже если там препятствие)
+                        if self.camera.is_position_visible(exp_x, exp_y, visible_area):
+                            exp_screen_x, _ = self.camera.world_to_screen(exp_x, exp_y, visible_area)
+                            exp_center_x = exp_screen_x + cell_size // 2
+                            # Отрисовываем взрыв поверх препятствия (если оно там есть)
+                            pygame.draw.circle(
+                                self.screen,
+                                BOMB_EXPLOSION_RANGE,
+                                (exp_center_x, center_y),
+                                3,
+                                1
+                            )
+                        
+                        # Препятствия НЕ блокируют взрыв - взрыв проходит через них
+                        # (препятствия остаются, но на них видна проекция взрыва)
+                
+                # Вертикальная линия взрыва (вверх и вниз)
+                for direction in [-1, 1]:  # -1 = вверх, 1 = вниз
+                    for dy in range(1, bomb.range + 1):
+                        exp_x = x
+                        exp_y = y + direction * dy
+                        
+                        # Проверяем, не заблокирована ли эта клетка стеной
+                        if (exp_x, exp_y) in walls_set:
+                            break  # Стена блокирует взрыв дальше (стена взрывается, но взрыв не проходит)
+                        
+                        # Отрисовываем взрыв на этой позиции (даже если там препятствие)
+                        if self.camera.is_position_visible(exp_x, exp_y, visible_area):
+                            _, exp_screen_y = self.camera.world_to_screen(exp_x, exp_y, visible_area)
+                            exp_center_y = exp_screen_y + cell_size // 2
+                            # Отрисовываем взрыв поверх препятствия (если оно там есть)
+                            pygame.draw.circle(
+                                self.screen,
+                                BOMB_EXPLOSION_RANGE,
+                                (center_x, exp_center_y),
+                                3,
+                                1
+                            )
+                        
+                        # Препятствия НЕ блокируют взрыв - взрыв проходит через них
+                        # (препятствия остаются, но на них видна проекция взрыва)
     
     def _render_bombers(self, bombers: list, visible_area: Tuple[int, int, int, int]) -> None:
         """Отрисовать наших юнитов только в видимой области"""
