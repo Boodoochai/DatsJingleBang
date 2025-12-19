@@ -111,10 +111,10 @@ def main():
     )
     
     # Если передан файл как аргумент, загружаем его
-    if len(sys.argv) > 1:
-        filepath = sys.argv[1]
-        json_data = load_json_from_file(filepath)
-        visualizer.add_frame_from_json(json_data)
+    if True:
+        json_data = load_game_sequence(5)
+        for i in json_data:
+            visualizer.add_frame_from_json(i)
     else:
         # Иначе создаем пример кадра для демонстрации
         print("Используется пример кадра. Для загрузки из файла:")
