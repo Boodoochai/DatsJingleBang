@@ -8,6 +8,7 @@ from datetime import datetime
 from LogicHandler import LogicHandler
 from Config import Config
 from visualization.game_saver import add_frame_to_game
+import keyboard
 
 arena_log = logging.getLogger('moves_loger')
 
@@ -106,6 +107,9 @@ def start():
     prev_boost_req = time.time()
 
     while True:
+        if keyboard.is_pressed('q'):
+            print("Выход по нажатию 'q'.")
+            break
         print('-' * 40)
         round_st_time = time.time()
         print("Получение арены...")
