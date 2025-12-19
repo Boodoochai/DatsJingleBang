@@ -112,7 +112,7 @@ def main():
     
     # Если передан файл как аргумент, загружаем его
     if True:
-        json_data = load_game_sequence(5)
+        json_data = load_game_sequence(7)
         for i in json_data:
             visualizer.add_frame_from_json(i)
     else:

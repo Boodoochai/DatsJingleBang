@@ -1,4 +1,5 @@
 import random
+from ObstacleChecker import has_obstacle_nearby
 
 def make_move(game_state):
     obstacles = game_state['arena']['obstacles']
@@ -9,7 +10,10 @@ def make_move(game_state):
     for i in game_state['bombers']:
         random.shuffle(napr)
         move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
-        if random.randint(1, 2) == 1 and i['bombs_available'] > 0 and i['pos'] not in bombs:
+        # Ставим бомбу только если рядом есть препятствие
+        if (i['bombs_available'] > 0 and 
+            i['pos'] not in bombs and 
+            has_obstacle_nearby(i['pos'], obstacles)):
             move['bombers'][-1]['bombs'].append(i['pos'])
         if i['can_move']:
             for j in napr:
