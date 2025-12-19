@@ -17,6 +17,7 @@ def dist_to_others(x, y, bombers):
 
 def make_move(game_state):
     obstacles = game_state['arena']['obstacles']
+    ob = [i for i in obstacles]
     walls = game_state['arena']['walls']
     bombs = game_state['arena']['bombs']
     bomb_cells = [i['pos'] for i in bombs]
@@ -67,19 +68,19 @@ def make_move(game_state):
                 distance, point = find_nearest_obstacle_distance([next_x, next_y], game_state)
                 if distance is None:
                     distance = 100000  # Если препятствие не найдено, используем большое значение
-                nnapr.append((distance, random.randint(0, 10), j, point))
+                nnapr.append((has_obstacle_nearby([next_x, next_y], ob, walls, bomb_cells), random.randint(0, 10), j, point))
             nnapr.sort()
             move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
             # Флаг для отслеживания, был ли сделан ход
             move_made = False
             if i['can_move']:
                 for j in nnapr:
-                    x = i['pos'][0] + j[2][0]
-                    y = i['pos'][1] + j[2][1]
+                    x = i['pos'][0] + j[3][0]
+                    y = i['pos'][1] + j[3][1]
                     if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1]\
                         and [x, y] not in obstacles and [x, y] not in walls and [x, y] not in bomb_cells and not is_cell_very_scary(x, y, bombs):
-                        mx, my = i['pos'][0], i['pos'][1] + j[2][1]
-                        mx2, my2 = i['pos'][0] + j[2][0], i['pos'][1]
+                        mx, my = i['pos'][0], i['pos'][1] + j[3][1]
+                        mx2, my2 = i['pos'][0] + j[3][0], i['pos'][1]
                         if [mx, my] not in obstacles and [mx, my] not in walls and [mx, my] not in bomb_cells:
                             move['bombers'][-1]['path'].append([mx, my])
                             move['bombers'][-1]['path'].append([x, y])
@@ -100,7 +101,7 @@ def make_move(game_state):
             if (move_made and
                 i['bombs_available'] > 0 and
                 i['pos'] not in bombs and
-                (has_obstacle_nearby(i['pos'], obstacles) or
+                (has_obstacle_nearby(i['pos'], ob, walls, bomb_cells) > 0 or
                  has_enemy_or_mob_nearby(i['pos'], enemies, mobs))):
                 move['bombers'][-1]['bombs'].append(i['pos'])
         else:
@@ -143,7 +144,7 @@ def make_move(game_state):
             if (move_made and
                     i['bombs_available'] > 0 and
                     i['pos'] not in bombs and
-                    (has_obstacle_nearby(i['pos'], obstacles) or
+                    (has_obstacle_nearby(i['pos'], ob, walls, bomb_cells) > 0 or
                      has_enemy_or_mob_nearby(i['pos'], enemies, mobs))):
                 move['bombers'][-1]['bombs'].append(i['pos'])
     return move
