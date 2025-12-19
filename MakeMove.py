@@ -1,3 +1,5 @@
+import random
+
 def make_move(game_state):
     obstacles = game_state['arena']['obstacles']
     walls = game_state['arena']['walls']
@@ -5,8 +7,9 @@ def make_move(game_state):
     move = {'bombers': []}
     napr = [(1, 0), (0, 1), (-1, 0), (0, -1)]
     for i in game_state['bombers']:
+        random.shuffle(napr)
         move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
-        if i['bombs_available'] > 0:
+        if random.randint(1, 2) == 1 and i['bombs_available'] > 0 and i['pos'] not in bombs:
             move['bombers'][-1]['bombs'].append(i['pos'])
         if i['can_move']:
             for j in napr:
