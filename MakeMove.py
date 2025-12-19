@@ -1,12 +1,19 @@
 import random
 from ObstacleChecker import has_obstacle_nearby
 
+def is_cell_scary(x, y, bombs):
+    for i in bombs:
+        if (x == i['pos'][0] or y == i['pos'][1]) and abs(x - i['pos'][0]) + abs(y - i['pos'][1]) <= i['range']:
+            return True
+    return False
+
 def make_move(game_state):
     obstacles = game_state['arena']['obstacles']
     walls = game_state['arena']['walls']
     bombs = game_state['arena']['bombs']
+    bomb_cells = [i['pos'] for i in bombs]
     move = {'bombers': []}
-    napr = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+    napr = [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
     for i in game_state['bombers']:
         random.shuffle(napr)
         move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
@@ -20,7 +27,13 @@ def make_move(game_state):
                 x = i['pos'][0] + j[0]
                 y = i['pos'][1] + j[1]
                 if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1]\
-                    and [x, y] not in obstacles and [x, y] not in walls and [x, y] not in bombs:
-                    move['bombers'][-1]['path'].append([x, y])
+                    and [x, y] not in obstacles and [x, y] not in walls and [x, y] not in bomb_cells and not is_cell_scary(x, y, bombs):
+                    mx, my = i['pos'][0], i['pos'][1] + j[1]
+                    if [mx, my] not in obstacles and [mx, my] not in walls and [mx, my] not in bomb_cells:
+                        move['bombers'][-1]['path'].append([mx, my])
+                        move['bombers'][-1]['path'].append([x, y])
+                    else:
+                        move['bombers'][-1]['path'].append([i['pos'][0] + j[0], i['pos'][1]])
+                        move['bombers'][-1]['path'].append([x, y])
                     break
     return move
