@@ -40,7 +40,7 @@ def clear_deq(deq):
         deq.popleft()
 
 def do_cool_stuff(deq):
-    if len(deq) == 0:
+    if len(deq) < 3:
         return
     if time.time() - deq[0] < 1.05:
         time.sleep(max(0, 1.05 - (time.time() - deq[0])))
