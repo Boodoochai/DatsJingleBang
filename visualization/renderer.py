@@ -287,7 +287,7 @@ class Renderer:
         ui_surface.blit(text_surface, (x_left, y_offset))
         
         # Статус воспроизведения
-        status = "▶ Воспроизведение" if is_playing else "⏸ Пауза"
+        status = "[>] Воспроизведение" if is_playing else "[||] Пауза"
         status_surface = self.font.render(status, True, TEXT_COLOR)
         ui_surface.blit(status_surface, (x_left, y_offset + line_height))
         
@@ -320,7 +320,7 @@ class Renderer:
         ui_surface.blit(speed_surface, (x_right, y_offset + line_height))
         
         # Управление - разбиваем на две строки
-        controls_line1 = "Space: Play/Pause | ← →: Навигация | +/-: Зум | R: Сброс"
+        controls_line1 = "Space: Play/Pause | A/D: Навигация | +/-: Зум | R: Сброс"
         controls_line2 = "Колесо мыши: Зум | Page Up/Down: Скорость | ESC: Выход"
         
         controls_surface1 = self.small_font.render(controls_line1, True, TEXT_COLOR)

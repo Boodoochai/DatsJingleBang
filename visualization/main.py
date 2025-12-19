@@ -1,14 +1,27 @@
 """Точка входа для визуализатора"""
 
 import sys
+import os
 import json
 
 # Импорт визуализатора (поддержка обоих вариантов запуска)
 try:
-    from visualizer import Visualizer
+    # Попытка импорта как модуль (python -m visualization.main)
+    from .visualizer import Visualizer
 except ImportError:
-    # Если запускается напрямую, используем абсолютный импорт
-    from visualizer import Visualizer
+    # Если запускается напрямую (python main.py или через debugpy), используем относительный импорт
+    # Добавляем родительскую директорию в путь
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    if current_dir not in sys.path:
+        sys.path.insert(0, current_dir)
+    try:
+        from visualizer import Visualizer
+    except ImportError:
+        # Последняя попытка - абсолютный импорт
+        parent_dir = os.path.dirname(current_dir)
+        if parent_dir not in sys.path:
+            sys.path.insert(0, parent_dir)
+        from visualization.visualizer import Visualizer
 
 
 def load_json_from_file(filepath: str) -> dict:
@@ -84,11 +97,21 @@ def main():
         # Добавляем еще один кадр с небольшими изменениями
         example_frame2 = create_example_frame()
         example_frame2["bombers"][0]["pos"] = [11, 11]
+        # Обновляем таймеры бомб
+        if example_frame2["arena"]["bombs"]:
+            example_frame2["arena"]["bombs"][0]["timer"] = 2.0
+            if len(example_frame2["arena"]["bombs"]) > 1:
+                example_frame2["arena"]["bombs"][1]["timer"] = 0.8
         visualizer.add_frame_from_json(example_frame2)
         
         # Еще один кадр
         example_frame3 = create_example_frame()
         example_frame3["bombers"][0]["pos"] = [12, 12]
+        # Обновляем таймеры бомб
+        if example_frame3["arena"]["bombs"]:
+            example_frame3["arena"]["bombs"][0]["timer"] = 0.5
+            if len(example_frame3["arena"]["bombs"]) > 1:
+                example_frame3["arena"]["bombs"][1]["timer"] = 0.2
         visualizer.add_frame_from_json(example_frame3)
     
     # Запускаем визуализатор
