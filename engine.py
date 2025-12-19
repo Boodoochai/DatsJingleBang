@@ -1,6 +1,8 @@
 import logging
 import os
 import time
+from collections import deque
+
 from ServerRequestHandler import ServerRequestHandler
 from datetime import datetime
 from LogicHandler import LogicHandler
@@ -32,6 +34,14 @@ def setup_logers(round_name: str):
     arena_handler = logging.FileHandler(arena_log_path)
     arena_handler.setFormatter(logging.Formatter('%(asctime)s - %(message)s'))
     arena_log.addHandler(arena_handler)
+
+def clear_deq(deq):
+    while len(deq) > 3:
+        deq.popleft()
+
+def do_cool_stuff(deq):
+    if time.time() - deq[0] < 1.05:
+        time.sleep(max(0, 1.05 - (time.time() - deq[0])))
 
 def start():
     is_test = Config.IS_TEST
@@ -89,16 +99,24 @@ def start():
 
     print('Игра началась')
 
+    deq = deque()
+
     while True:
         print('-' * 40)
         round_st_time = time.time()
         print("Получение арены...")
         st_time = time.time()
+        do_cool_stuff(deq)
         arena = requester.get_arena()
+        deq.append(time.time())
+        clear_deq(deq)
+
         while arena is None:
             print("WARNING: arena is None!!!!!")
-            time.sleep(0.4)
+            do_cool_stuff(deq)
             arena = requester.get_arena()
+            deq.append(time.time())
+            clear_deq(deq)
 
         # print(json.dumps(arena, indent=2, ensure_ascii=False))
 
@@ -108,29 +126,35 @@ def start():
 
         add_frame_to_game(arena, extract_trailing_digits(next_round_name))
 
-        if time.time() - st_time < 0.35:
-            time.sleep(0.35 - (time.time() - st_time))
         print("Получение логов...")
         st_time = time.time()
+        do_cool_stuff(deq)
         logs = requester.get_logs()
+        deq.append(time.time())
+        clear_deq(deq)
         while logs is None:
-            print("WARNING: arena is None!!!!!")
-            time.sleep(0.4)
-            arena = requester.get_logs()
+            print("WARNING: logs is None!!!!!")
+            do_cool_stuff(deq)
+            logs = requester.get_logs()
+            deq.append(time.time())
+            clear_deq(deq)
 
         # log_log.info(logs)
         # print(json.dumps(logs, indent=2, ensure_ascii=False))
         print('Запрос логов занял:', time.time() - st_time, 'секунд.')
 
-        if time.time() - st_time < 0.35:
-            time.sleep(0.35 - (time.time() - st_time))
         print("Получение boosters...")
         st_time = time.time()
+        do_cool_stuff(deq)
         boosters = requester.get_booster()
+        deq.append(time.time())
+        clear_deq(deq)
         while boosters is None:
             print("WARNING: get_boosters is None!!!!!")
-            time.sleep(0.4)
+            do_cool_stuff(deq)
             boosters = requester.get_booster()
+            deq.append(time.time())
+            clear_deq(deq)
 
         # log_log.info(logs)
         # print(json.dumps(logs, indent=2, ensure_ascii=False))
@@ -142,27 +166,28 @@ def start():
         print('Вычилсение ходов заняло:', time.time() - st_time, 'секунд.')
 
         # moves_log.info(moves)
-
-        if booster is not None:
-            if time.time() - st_time < 0.35:
-                time.sleep(0.35 - (time.time() - st_time))
-            print("Отправка бустера...")
-            st_time = time.time()
-            response = requester.send_booster(booster)
-            if response is None:
-                print("ERROR: send booster returns None!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-            # print(json.dumps(response, indent=2, ensure_ascii=False))
-            print('Отпрака бустера заняла:', time.time() - st_time, 'секунд.')
-
-        if time.time() - st_time < 0.35:
-            time.sleep(0.35 - (time.time() - st_time))
         print("Отправка ходов...")
         st_time = time.time()
+        do_cool_stuff(deq)
         response = requester.send_moves(moves)
+        deq.append(time.time())
+        clear_deq(deq)
         if response is None:
             print("ERROR: send moves returns None!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
         # print(json.dumps(response, indent=2, ensure_ascii=False))
         print('Отпрака ходов заняла:', time.time() - st_time, 'секунд.')
+
+        if booster is not None:
+            print("Отправка бустера...")
+            st_time = time.time()
+            do_cool_stuff(deq)
+            response = requester.send_booster(booster)
+            deq.append(time.time())
+            clear_deq(deq)
+            if response is None:
+                print("ERROR: send booster returns None!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+            # print(json.dumps(response, indent=2, ensure_ascii=False))
+            print('Отпрака бустера заняла:', time.time() - st_time, 'секунд.')
 
         # print("Сохранение карты")
         # st_time = time.time()
@@ -174,7 +199,6 @@ def start():
         round_duration = time.time() - round_st_time
         print('На ход потрачено:', round_duration, 'секунд.')
         print('Текущий счёт:', arena['raw_score'])
-        time.sleep(0.35)
         print('-' * 40)
         if time.time() > next_round_end_time:
             return
