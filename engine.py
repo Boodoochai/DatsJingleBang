@@ -128,22 +128,22 @@ def start():
 
         add_frame_to_game(arena, extract_trailing_digits(next_round_name))
 
-        print("Получение логов...")
-        st_time = time.time()
-        do_cool_stuff(deq)
-        logs = requester.get_logs()
-        deq.append(time.time())
-        clear_deq(deq)
-        while logs is None:
-            print("WARNING: logs is None!!!!!")
-            do_cool_stuff(deq)
-            logs = requester.get_logs()
-            deq.append(time.time())
-            clear_deq(deq)
-
-        # log_log.info(logs)
-        # print(json.dumps(logs, indent=2, ensure_ascii=False))
-        print('Запрос логов занял:', time.time() - st_time, 'секунд.')
+        # print("Получение логов...")
+        # st_time = time.time()
+        # do_cool_stuff(deq)
+        # logs = requester.get_logs()
+        # deq.append(time.time())
+        # clear_deq(deq)
+        # while logs is None:
+        #     print("WARNING: logs is None!!!!!")
+        #     do_cool_stuff(deq)
+        #     logs = requester.get_logs()
+        #     deq.append(time.time())
+        #     clear_deq(deq)
+        #
+        # # log_log.info(logs)
+        # # print(json.dumps(logs, indent=2, ensure_ascii=False))
+        # print('Запрос логов занял:', time.time() - st_time, 'секунд.')
 
         print("Получение boosters...")
         st_time = time.time()
