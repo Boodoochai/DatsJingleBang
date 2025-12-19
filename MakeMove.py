@@ -29,7 +29,7 @@ def make_move(game_state):
             distance = find_nearest_obstacle_distance([next_x, next_y], game_state)
             if distance is None:
                 distance = 100000  # Если препятствие не найдено, используем большое значение
-            nnapr.append((distance // 5, random.randint(0, 10), j))
+            nnapr.append((distance, random.randint(0, 10), j))
         nnapr.sort()
         move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
         # Ставим бомбу если рядом есть препятствие ИЛИ враг/моб
