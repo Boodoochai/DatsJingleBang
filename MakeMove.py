@@ -20,6 +20,7 @@ def make_move(game_state):
     napr = [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
     for i in game_state['bombers']:
         if is_cell_very_scary(*i['pos'], bombs):
+            move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
             nnapr = []
             for j in napr:
                 nx = i['pos'][0] + j[0]
