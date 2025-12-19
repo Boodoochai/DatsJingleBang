@@ -97,7 +97,7 @@ def start():
         arena = requester.get_arena()
         while arena is None:
             print("WARNING: arena is None!!!!!")
-            time.sleep(0.5)
+            time.sleep(0.4)
             arena = requester.get_arena()
 
         # print(json.dumps(arena, indent=2, ensure_ascii=False))
@@ -114,17 +114,28 @@ def start():
         logs = requester.get_logs()
         while logs is None:
             print("WARNING: arena is None!!!!!")
-            time.sleep(0.001)
+            time.sleep(0.4)
             arena = requester.get_logs()
 
         # log_log.info(logs)
         # print(json.dumps(logs, indent=2, ensure_ascii=False))
         print('Запрос логов занял:', time.time() - st_time, 'секунд.')
 
+        print("Получение boosters...")
+        st_time = time.time()
+        boosters = requester.get_booster()
+        while logs is None:
+            print("WARNING: get_boosters is None!!!!!")
+            time.sleep(0.4)
+            boosters = requester.get_booster()
+
+        # log_log.info(logs)
+        # print(json.dumps(logs, indent=2, ensure_ascii=False))
+        print('Запрос boosters занял:', time.time() - st_time, 'секунд.')
 
         print('Вычилсение ходов...')
         st_time = time.time()
-        moves, booster = LogicHandler.do_logic(arena, logs)
+        moves, booster = LogicHandler.do_logic(arena, logs, boosters)
         print('Вычилсение ходов заняло:', time.time() - st_time, 'секунд.')
 
         # moves_log.info(moves)
