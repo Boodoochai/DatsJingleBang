@@ -1,7 +1,7 @@
 import random
 from ObstacleChecker import has_obstacle_nearby
 from EnemyChecker import has_enemy_or_mob_nearby
-from ObstacleDistanceFinder import find_nearest_obstacle_distance
+from ObstacleDistanceFinder import find_nearest_obstacle_distance, find_nearest_safe_distance, is_cell_very_scary
 
 def is_cell_scary(x, y, bombs):
     for i in bombs:
@@ -19,43 +19,70 @@ def make_move(game_state):
     move = {'bombers': []}
     napr = [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
     for i in game_state['bombers']:
-        random.shuffle(napr)
-        # Сортируем направления по расстоянию до ближайшего препятствия через BFS
-        nnapr = []
-        for j in napr:
-            next_x = i['pos'][0] + j[0]
-            next_y = i['pos'][1] + j[1]
-            # Вычисляем расстояние до ближайшего препятствия для этой клетки
-            distance = find_nearest_obstacle_distance([next_x, next_y], game_state)
-            if distance is None:
-                distance = 100000  # Если препятствие не найдено, используем большое значение
-            nnapr.append((distance, random.randint(0, 10), j))
-        nnapr.sort()
-        move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
-        # Флаг для отслеживания, был ли сделан ход
-        move_made = False
-        if i['can_move']:
+        if is_cell_very_scary(*i['pos'], bombs):
+            nnapr = []
+            for j in napr:
+                nx = i['pos'][0] + j[0]
+                ny = i['pos'][1] + j[1]
+                dist = find_nearest_safe_distance([nx, ny], game_state)
+                nnapr.append((dist, j))
+            nnapr.sort()
             for j in nnapr:
-                x = i['pos'][0] + j[2][0]
-                y = i['pos'][1] + j[2][1]
-                if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1]\
-                    and [x, y] not in obstacles and [x, y] not in walls and [x, y] not in bomb_cells and not is_cell_scary(x, y, bombs):
-                    mx, my = i['pos'][0], i['pos'][1] + j[2][1]
+                x = i['pos'][0] + j[1][0]
+                y = i['pos'][1] + j[1][1]
+                if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1] \
+                        and [x, y] not in obstacles and [x, y] not in walls and [x,
+                                                                                 y] not in bomb_cells and not is_cell_scary(
+                    x, y, bombs):
+                    mx, my = i['pos'][0], i['pos'][1] + j[1][1]
                     if [mx, my] not in obstacles and [mx, my] not in walls and [mx, my] not in bomb_cells:
                         move['bombers'][-1]['path'].append([mx, my])
                         move['bombers'][-1]['path'].append([x, y])
                         move_made = True
                         break
                     else:
-                        move['bombers'][-1]['path'].append([i['pos'][0] + j[2][0], i['pos'][1]])
+                        move['bombers'][-1]['path'].append([i['pos'][0] + j[1][0], i['pos'][1]])
                         move['bombers'][-1]['path'].append([x, y])
                         move_made = True
                         break
-        # Ставим бомбу только если был сделан ход И рядом есть препятствие ИЛИ враг/моб
-        if (move_made and 
-            i['bombs_available'] > 0 and 
-            i['pos'] not in bombs and 
-            (has_obstacle_nearby(i['pos'], obstacles) or 
-             has_enemy_or_mob_nearby(i['pos'], enemies, mobs))):
-            move['bombers'][-1]['bombs'].append(i['pos'])
+        else:
+            random.shuffle(napr)
+            # Сортируем направления по расстоянию до ближайшего препятствия через BFS
+            nnapr = []
+            for j in napr:
+                next_x = i['pos'][0] + j[0]
+                next_y = i['pos'][1] + j[1]
+                # Вычисляем расстояние до ближайшего препятствия для этой клетки
+                distance = find_nearest_obstacle_distance([next_x, next_y], game_state)
+                if distance is None:
+                    distance = 100000  # Если препятствие не найдено, используем большое значение
+                nnapr.append((distance, random.randint(0, 10), j))
+            nnapr.sort()
+            move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
+            # Флаг для отслеживания, был ли сделан ход
+            move_made = False
+            if i['can_move']:
+                for j in nnapr:
+                    x = i['pos'][0] + j[2][0]
+                    y = i['pos'][1] + j[2][1]
+                    if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1]\
+                        and [x, y] not in obstacles and [x, y] not in walls and [x, y] not in bomb_cells and not is_cell_scary(x, y, bombs):
+                        mx, my = i['pos'][0], i['pos'][1] + j[2][1]
+                        if [mx, my] not in obstacles and [mx, my] not in walls and [mx, my] not in bomb_cells:
+                            move['bombers'][-1]['path'].append([mx, my])
+                            move['bombers'][-1]['path'].append([x, y])
+                            move_made = True
+                            break
+                        else:
+                            move['bombers'][-1]['path'].append([i['pos'][0] + j[2][0], i['pos'][1]])
+                            move['bombers'][-1]['path'].append([x, y])
+                            move_made = True
+                            break
+            # Ставим бомбу только если был сделан ход И рядом есть препятствие ИЛИ враг/моб
+            if (move_made and
+                i['bombs_available'] > 0 and
+                i['pos'] not in bombs and
+                (has_obstacle_nearby(i['pos'], obstacles) or
+                 has_enemy_or_mob_nearby(i['pos'], enemies, mobs))):
+                move['bombers'][-1]['bombs'].append(i['pos'])
     return move
