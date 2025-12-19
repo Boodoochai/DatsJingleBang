@@ -14,6 +14,8 @@ class Bomb:
     @classmethod
     def from_dict(cls, data: dict) -> 'Bomb':
         """Создать бомбу из словаря"""
+        if 'pos' not in data:
+            raise ValueError("Bomb: отсутствует обязательное поле 'pos'")
         return cls(
             pos=tuple(data['pos']),
             range=data.get('range', 1),
@@ -33,6 +35,10 @@ class Bomber:
     @classmethod
     def from_dict(cls, data: dict) -> 'Bomber':
         """Создать бомбера из словаря"""
+        if 'id' not in data:
+            raise ValueError("Bomber: отсутствует обязательное поле 'id'")
+        if 'pos' not in data:
+            raise ValueError("Bomber: отсутствует обязательное поле 'pos'")
         return cls(
             id=data['id'],
             pos=tuple(data['pos']),
@@ -51,6 +57,10 @@ class Enemy:
     @classmethod
     def from_dict(cls, data: dict) -> 'Enemy':
         """Создать врага из словаря"""
+        if 'id' not in data:
+            raise ValueError("Enemy: отсутствует обязательное поле 'id'")
+        if 'pos' not in data:
+            raise ValueError("Enemy: отсутствует обязательное поле 'pos'")
         return cls(
             id=data['id'],
             pos=tuple(data['pos'])
@@ -67,6 +77,10 @@ class Mob:
     @classmethod
     def from_dict(cls, data: dict) -> 'Mob':
         """Создать моба из словаря"""
+        if 'id' not in data:
+            raise ValueError("Mob: отсутствует обязательное поле 'id'")
+        if 'pos' not in data:
+            raise ValueError("Mob: отсутствует обязательное поле 'pos'")
         return cls(
             id=data['id'],
             pos=tuple(data['pos']),

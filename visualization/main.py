@@ -3,11 +3,8 @@
 import sys
 import json
 
-# Поддержка запуска как модуля и напрямую
-try:
-    from visualizer import Visualizer
-except ImportError:
-    from visualizer import Visualizer
+# Импорт визуализатора
+from visualizer import Visualizer
 
 
 def load_json_from_file(filepath: str) -> dict:
