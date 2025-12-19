@@ -68,7 +68,7 @@ def make_move(game_state):
                 distance, point = find_nearest_obstacle_distance([next_x, next_y], game_state)
                 if distance is None:
                     distance = 100000  # Если препятствие не найдено, используем большое значение
-                nnapr.append((has_obstacle_nearby([next_x, next_y], ob, walls, bomb_cells), random.randint(0, 10), j, point))
+                nnapr.append((has_obstacle_nearby([next_x, next_y], ob, walls, bomb_cells), distance, random.randint(0, 10), j, point))
             nnapr.sort()
             move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
             # Флаг для отслеживания, был ли сделан ход
@@ -84,17 +84,17 @@ def make_move(game_state):
                         if [mx, my] not in obstacles and [mx, my] not in walls and [mx, my] not in bomb_cells:
                             move['bombers'][-1]['path'].append([mx, my])
                             move['bombers'][-1]['path'].append([x, y])
-                            if j[3] in obstacles:
-                                obstacles.remove(j[3])
-                            walls.append(j[3])
+                            if j[4] in obstacles:
+                                obstacles.remove(j[4])
+                            walls.append(j[4])
                             move_made = True
                             break
                         elif [mx2, my2] not in obstacles and [mx2, my2] not in walls and [mx2, my2] not in bomb_cells:
                             move['bombers'][-1]['path'].append([mx2, my2])
                             move['bombers'][-1]['path'].append([x, y])
-                            if j[3] in obstacles:
-                                obstacles.remove(j[3])
-                            walls.append(j[3])
+                            if j[4] in obstacles:
+                                obstacles.remove(j[4])
+                            walls.append(j[4])
                             move_made = True
                             break
             # Ставим бомбу только если был сделан ход И рядом есть препятствие ИЛИ враг/моб
