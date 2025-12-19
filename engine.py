@@ -127,7 +127,7 @@ def start():
         print("Получение boosters...")
         st_time = time.time()
         boosters = requester.get_booster()
-        while logs is None:
+        while boosters is None:
             print("WARNING: get_boosters is None!!!!!")
             time.sleep(0.4)
             boosters = requester.get_booster()
