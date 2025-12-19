@@ -2,6 +2,8 @@ import random
 
 def activate_booster(player_state):
     activ = {'booster': 0}
+    if player_state is None:
+        return None
     random.shuffle(player_state['available'])
     for i in player_state['available']:
         if (i['type'] == 'speed' or i['type'] == 'bomb_range') and \
