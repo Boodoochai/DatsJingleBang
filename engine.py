@@ -109,7 +109,7 @@ def start():
     while True:
         if keyboard.is_pressed('q'):
             print("Выход по нажатию 'q'.")
-            break
+            exit(0)
         print('-' * 40)
         round_st_time = time.time()
         print("Получение арены...")
