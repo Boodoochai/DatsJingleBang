@@ -83,19 +83,17 @@ def make_move(game_state):
                         if [mx, my] not in obstacles and [mx, my] not in walls and [mx, my] not in bomb_cells:
                             move['bombers'][-1]['path'].append([mx, my])
                             move['bombers'][-1]['path'].append([x, y])
-                            obstacles.erase(j[3])
-                            game_state['arena']['obstacles'].erase(j[3])
+                            if j[3] in obstacles:
+                                obstacles.remove(j[3])
                             walls.append(j[3])
-                            game_state['arena']['walls'].append(j[3])
                             move_made = True
                             break
                         elif [mx2, my2] not in obstacles and [mx2, my2] not in walls and [mx2, my2] not in bomb_cells:
                             move['bombers'][-1]['path'].append([mx2, my2])
                             move['bombers'][-1]['path'].append([x, y])
-                            obstacles.erase(j[3])
-                            game_state['arena']['obstacles'].erase(j[3])
+                            if j[3] in obstacles:
+                                obstacles.remove(j[3])
                             walls.append(j[3])
-                            game_state['arena']['walls'].append(j[3])
                             move_made = True
                             break
             # Ставим бомбу только если был сделан ход И рядом есть препятствие ИЛИ враг/моб

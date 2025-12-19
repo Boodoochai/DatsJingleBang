@@ -4,7 +4,7 @@ from collections import deque
 from typing import Optional, List, Tuple, Dict, Any
 
 
-def find_nearest_obstacle_distance(cell: List[int], game_data: Dict[str, Any]) -> Optional[int, int, int]:
+def find_nearest_obstacle_distance(cell: List[int], game_data: Dict[str, Any]):
     """
     Находит расстояние от заданной клетки до ближайшего препятствия (obstacle)
     используя алгоритм поиска в ширину (BFS).
@@ -89,7 +89,7 @@ def find_nearest_obstacle_distance(cell: List[int], game_data: Dict[str, Any]) -
             queue.append((next_x, next_y, distance + 1))
     
     # Если препятствие не найдено (недостижимо из-за стен)
-    return 100000
+    return 100000, [-1, -1]
 
 def is_cell_very_scary(x, y, bombs):
     for i in bombs:
