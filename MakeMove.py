@@ -19,6 +19,7 @@ def make_move(game_state):
     napr = [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
     for i in game_state['bombers']:
         random.shuffle(napr)
+        random.shuffle(obstacles)
         near = obstacles[0]
         for j in obstacles:
             if abs(i['pos'][0] - j[0]) + abs(i['pos'][1] - j[1]) < abs(i['pos'][0] - near[0]) + abs(i['pos'][1] - near[1]):
