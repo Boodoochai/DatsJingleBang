@@ -1,6 +1,7 @@
 import random
 from ObstacleChecker import has_obstacle_nearby
 from EnemyChecker import has_enemy_or_mob_nearby
+from ObstacleDistanceFinder import find_nearest_obstacle_distance
 
 def is_cell_scary(x, y, bombs):
     for i in bombs:
@@ -19,15 +20,16 @@ def make_move(game_state):
     napr = [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
     for i in game_state['bombers']:
         random.shuffle(napr)
-        random.shuffle(obstacles)
-        if len(obstacles):
-            near = obstacles[0]
-            for j in obstacles:
-                if abs(i['pos'][0] - j[0]) + abs(i['pos'][1] - j[1]) < abs(i['pos'][0] - near[0]) + abs(i['pos'][1] - near[1]):
-                    near = j
-        else:
-            near = i['pos']
-        nnapr = [(abs(i['pos'][0] + j[0] - near[0]) + abs(i['pos'][1] + j[1] - near[1]), j) for j in napr]
+        # Сортируем направления по расстоянию до ближайшего препятствия через BFS
+        nnapr = []
+        for j in napr:
+            next_x = i['pos'][0] + j[0]
+            next_y = i['pos'][1] + j[1]
+            # Вычисляем расстояние до ближайшего препятствия для этой клетки
+            distance = find_nearest_obstacle_distance([next_x, next_y], game_state)
+            if distance is None:
+                distance = 100000  # Если препятствие не найдено, используем большое значение
+            nnapr.append((distance, j))
         nnapr.sort()
         move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
         # Ставим бомбу если рядом есть препятствие ИЛИ враг/моб
