@@ -36,7 +36,7 @@ def make_move(game_state):
                     y = i['pos'][1] + j[1][1]
                     if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1] \
                             and [x, y] not in obstacles and [x, y] not in walls and [x,
-                                                                                     y] not in bomb_cells and not is_cell_scary(
+                                                                                     y] not in bomb_cells and not is_cell_very_scary(
                         x, y, bombs):
                         mx, my = i['pos'][0], i['pos'][1] + j[1][1]
                         mx2, my2 = i['pos'][0] + j[1][0], i['pos'][1]
@@ -71,7 +71,7 @@ def make_move(game_state):
                     x = i['pos'][0] + j[2][0]
                     y = i['pos'][1] + j[2][1]
                     if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1]\
-                        and [x, y] not in obstacles and [x, y] not in walls and [x, y] not in bomb_cells and not is_cell_scary(x, y, bombs):
+                        and [x, y] not in obstacles and [x, y] not in walls and [x, y] not in bomb_cells and not is_cell_very_scary(x, y, bombs):
                         mx, my = i['pos'][0], i['pos'][1] + j[2][1]
                         mx2, my2 = i['pos'][0] + j[2][0], i['pos'][1]
                         if [mx, my] not in obstacles and [mx, my] not in walls and [mx, my] not in bomb_cells:
