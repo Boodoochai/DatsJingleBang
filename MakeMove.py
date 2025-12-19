@@ -20,35 +20,36 @@ def make_move(game_state):
     napr = [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
     for i in game_state['bombers']:
         if is_cell_very_scary(*i['pos'], bombs):
-            move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
-            nnapr = []
-            for j in napr:
-                nx = i['pos'][0] + j[0]
-                ny = i['pos'][1] + j[1]
-                dist = find_nearest_safe_distance([nx, ny], game_state)
-                if dist is None:
-                    dist = 100000
-                nnapr.append((dist, j))
-            nnapr.sort()
-            for j in nnapr:
-                x = i['pos'][0] + j[1][0]
-                y = i['pos'][1] + j[1][1]
-                if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1] \
-                        and [x, y] not in obstacles and [x, y] not in walls and [x,
-                                                                                 y] not in bomb_cells and not is_cell_scary(
-                    x, y, bombs):
-                    mx, my = i['pos'][0], i['pos'][1] + j[1][1]
-                    mx2, my2 = i['pos'][0] + j[1][0], i['pos'][1]
-                    if [mx, my] not in obstacles and [mx, my] not in walls and [mx, my] not in bomb_cells:
-                        move['bombers'][-1]['path'].append([mx, my])
-                        move['bombers'][-1]['path'].append([x, y])
-                        move_made = True
-                        break
-                    elif [mx2, my2] not in obstacles and [mx2, my2] not in walls and [mx2, my2] not in bomb_cells:
-                        move['bombers'][-1]['path'].append([mx2, my2])
-                        move['bombers'][-1]['path'].append([x, y])
-                        move_made = True
-                        break
+            if i['can_move']:
+                move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
+                nnapr = []
+                for j in napr:
+                    nx = i['pos'][0] + j[0]
+                    ny = i['pos'][1] + j[1]
+                    dist = find_nearest_safe_distance([nx, ny], game_state)
+                    if dist is None:
+                        dist = 100000
+                    nnapr.append((dist, j))
+                nnapr.sort()
+                for j in nnapr:
+                    x = i['pos'][0] + j[1][0]
+                    y = i['pos'][1] + j[1][1]
+                    if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1] \
+                            and [x, y] not in obstacles and [x, y] not in walls and [x,
+                                                                                     y] not in bomb_cells and not is_cell_scary(
+                        x, y, bombs):
+                        mx, my = i['pos'][0], i['pos'][1] + j[1][1]
+                        mx2, my2 = i['pos'][0] + j[1][0], i['pos'][1]
+                        if [mx, my] not in obstacles and [mx, my] not in walls and [mx, my] not in bomb_cells:
+                            move['bombers'][-1]['path'].append([mx, my])
+                            move['bombers'][-1]['path'].append([x, y])
+                            move_made = True
+                            break
+                        elif [mx2, my2] not in obstacles and [mx2, my2] not in walls and [mx2, my2] not in bomb_cells:
+                            move['bombers'][-1]['path'].append([mx2, my2])
+                            move['bombers'][-1]['path'].append([x, y])
+                            move_made = True
+                            break
         else:
             random.shuffle(napr)
             # Сортируем направления по расстоянию до ближайшего препятствия через BFS

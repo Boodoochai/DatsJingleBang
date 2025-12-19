@@ -6,7 +6,7 @@ def activate_booster(player_state):
         return None
     random.shuffle(player_state['available'])
     for i in player_state['available']:
-        if (i['type'] == 'speed' or i['type'] == 'bomb_range') and \
+        if (i['type'] == 'bomb_range' or i['type'] == 'armor') and \
                 player_state['state']['points'] >= i['cost']:
             activ['booster'] = i['type']
             return activ
