@@ -3,3 +3,4 @@ class Config:
     SERVER_URL = "https://games.datsteam.dev"
     TEST_SERVER_URL = "https://games-test.datsteam.dev"
     IS_TEST = True
+    ENEMY_DETECTION_RANGE = 4  # Радиус обнаружения врагов и мобов для установки бомбы

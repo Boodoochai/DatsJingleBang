@@ -1,5 +1,6 @@
 import random
 from ObstacleChecker import has_obstacle_nearby
+from EnemyChecker import has_enemy_or_mob_nearby
 
 def is_cell_scary(x, y, bombs):
     for i in bombs:
@@ -12,6 +13,8 @@ def make_move(game_state):
     walls = game_state['arena']['walls']
     bombs = game_state['arena']['bombs']
     bomb_cells = [i['pos'] for i in bombs]
+    enemies = game_state.get('enemies', [])
+    mobs = game_state.get('mobs', [])
     move = {'bombers': []}
     napr = [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
     for i in game_state['bombers']:
@@ -23,10 +26,11 @@ def make_move(game_state):
         nnapr = [(abs(i['pos'][0] + j[0] - near[0]) + abs(i['pos'][1] + j[1] - near[1]), j) for j in napr]
         nnapr.sort()
         move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
-        # Ставим бомбу только если рядом есть препятствие
+        # Ставим бомбу если рядом есть препятствие ИЛИ враг/моб
         if (i['bombs_available'] > 0 and 
             i['pos'] not in bombs and 
-            has_obstacle_nearby(i['pos'], obstacles)):
+            (has_obstacle_nearby(i['pos'], obstacles) or 
+             has_enemy_or_mob_nearby(i['pos'], enemies, mobs))):
             move['bombers'][-1]['bombs'].append(i['pos'])
         if i['can_move']:
             for j in nnapr:
