@@ -103,6 +103,8 @@ def start():
 
     deq = deque()
 
+    prev_boost_req = time.time()
+
     while True:
         print('-' * 40)
         round_st_time = time.time()
@@ -146,22 +148,26 @@ def start():
         # # print(json.dumps(logs, indent=2, ensure_ascii=False))
         # print('Запрос логов занял:', time.time() - st_time, 'секунд.')
 
-        print("Получение boosters...")
-        st_time = time.time()
-        do_cool_stuff(deq)
-        boosters = requester.get_booster()
-        deq.append(time.time())
-        clear_deq(deq)
-        while boosters is None:
-            print("WARNING: get_boosters is None!!!!!")
+        boosters = None
+        if prev_boost_req is None or time.time() - prev_boost_req >= 90:
+            print("Получение boosters...")
+            st_time = time.time()
             do_cool_stuff(deq)
             boosters = requester.get_booster()
             deq.append(time.time())
             clear_deq(deq)
+            while boosters is None:
+                print("WARNING: get_boosters is None!!!!!")
+                do_cool_stuff(deq)
+                boosters = requester.get_booster()
+                deq.append(time.time())
+                clear_deq(deq)
 
-        # log_log.info(logs)
-        # print(json.dumps(logs, indent=2, ensure_ascii=False))
-        print('Запрос boosters занял:', time.time() - st_time, 'секунд.')
+            # log_log.info(logs)
+            # print(json.dumps(logs, indent=2, ensure_ascii=False))
+            print('Запрос boosters занял:', time.time() - st_time, 'секунд.')
+            if boosters["state"]["points"] > 0:
+                prev_boost_req = st_time
 
         print('Вычилсение ходов...')
         st_time = time.time()
