@@ -25,3 +25,4 @@ def has_obstacle_nearby(pos, obstacles):
             return True
     
     return False
+

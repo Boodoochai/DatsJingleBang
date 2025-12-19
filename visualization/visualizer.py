@@ -234,3 +234,4 @@ class Visualizer:
     def quit(self) -> None:
         """Завершить работу визуализатора"""
         self.running = False
+

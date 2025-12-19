@@ -112,7 +112,15 @@ def main():
     
     # Если передан файл как аргумент, загружаем его
     if True:
-        json_data = load_game_sequence(7)
+        # Загружаем номер игры из конфигурационного файла
+        config_path = os.path.join(os.path.dirname(__file__), 'game_config.json')
+        try:
+            with open(config_path, 'r', encoding='utf-8') as f:
+                config = json.load(f)
+                game_number = config.get('game_number', 8)
+        except (FileNotFoundError, json.JSONDecodeError):
+            game_number = 8  # Значение по умолчанию
+        json_data = load_game_sequence(game_number)
         for i in json_data:
             visualizer.add_frame_from_json(i)
     else:
@@ -151,3 +159,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

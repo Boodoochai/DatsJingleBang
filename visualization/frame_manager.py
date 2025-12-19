@@ -133,3 +133,4 @@ class FrameManager:
         self.current_index = -1
         self.is_playing = False
         self.last_frame_time = 0.0
+

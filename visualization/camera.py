@@ -148,3 +148,4 @@ class Camera:
         width = (max_x - min_x + 1) * self.cell_size
         height = (max_y - min_y + 1) * self.cell_size + ui_height
         return (width, height)
+

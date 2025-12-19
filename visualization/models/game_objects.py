@@ -86,3 +86,4 @@ class Mob:
             pos=tuple(data['pos']),
             type=data.get('type', 'ghost')
         )
+

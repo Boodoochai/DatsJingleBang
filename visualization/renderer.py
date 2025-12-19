@@ -360,3 +360,4 @@ class Renderer:
         
         # Отображаем UI внизу экрана
         self.screen.blit(ui_surface, (0, screen_height - ui_height))
+

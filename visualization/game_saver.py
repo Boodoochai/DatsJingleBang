@@ -196,3 +196,4 @@ def get_game_frame_count(game_number: Union[int, str]) -> int:
             return 1
     except (FileNotFoundError, json.JSONDecodeError):
         return 0
+
