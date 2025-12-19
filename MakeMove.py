@@ -68,8 +68,8 @@ def make_move(game_state):
                 distance, point = find_nearest_obstacle_distance([next_x, next_y], game_state)
                 if distance is None:
                     distance = 100000  # Если препятствие не найдено, используем большое значение
-                nnapr.append((has_obstacle_nearby([next_x, next_y], ob, walls, bomb_cells), distance, random.randint(0, 10), j, point))
-            nnapr.sort()
+                nnapr.append((has_obstacle_nearby([next_x, next_y], ob, walls, bomb_cells), -distance, random.randint(0, 10), j, point))
+            nnapr.sort(reverse=True)
             move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
             # Флаг для отслеживания, был ли сделан ход
             move_made = False
