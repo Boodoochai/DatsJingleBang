@@ -4,7 +4,7 @@ from EnemyChecker import has_enemy_or_mob_nearby
 
 def is_cell_scary(x, y, bombs):
     for i in bombs:
-        if (x == i['pos'][0] or y == i['pos'][1]) and abs(x - i['pos'][0]) + abs(y - i['pos'][1]) <= i['range']:
+        if (x == i['pos'][0] or y == i['pos'][1]) and abs(x - i['pos'][0]) + abs(y - i['pos'][1]) <= i['range'] and i['timer'] <= 2:
             return True
     return False
 
