@@ -5,8 +5,18 @@ from ServerRequestHandler import ServerRequestHandler
 from datetime import datetime
 from LogicHandler import LogicHandler
 from Config import Config
+from visualization.game_saver import add_frame_to_game
 
 arena_log = logging.getLogger('moves_loger')
+
+def extract_trailing_digits(s):
+    result = ""
+    for char in reversed(s):  # идём с конца
+        if char.isdigit():
+            result += char
+        else:
+            break
+    return result[::-1]
 
 def setup_logers(round_name: str):
     log_dir = round_name + '_logs'  # имя папки для логов
@@ -41,6 +51,7 @@ def start():
         rounds_info = requester.get_rounds()
 
     next_round_time = None
+    next_round_end_time = None
     next_round_name = None
     while next_round_time is None:
         cur_time = time.time()
@@ -56,10 +67,12 @@ def start():
             if cur_round["status"] == "active":
                 next_round_time = starts_at
                 next_round_name = cur_round["name"]
+                next_round_end_time = ends_at
 
             if (ends_at > cur_time) and (next_round_time is None or (starts_at < next_round_time)):
                 next_round_time = starts_at
                 next_round_name = cur_round["name"]
+                next_round_end_time = ends_at
         # if (next_round_time is None):
         #     next_round_time = time.time()
         #     next_round_name = "1"
@@ -92,6 +105,8 @@ def start():
         print('Получение арены заняло:', time.time() - st_time, 'секунд.')
 
         arena_log.info(arena)
+
+        add_frame_to_game(arena, extract_trailing_digits(next_round_name))
 
 
         print("Получение логов...")
@@ -143,6 +158,8 @@ def start():
         print('Текущий счёт:', arena['raw_score'])
         time.sleep(1)
         print('-' * 40)
+        if time.time() > next_round_end_time:
+            return
 
 def main():
     while True:
