@@ -4,7 +4,20 @@ import pygame
 from typing import Optional, List, Tuple
 from models.frame import Frame
 from camera import Camera
-from utils.colors import *
+from utils.colors import (
+    BACKGROUND_COLOR,
+    GRID_COLOR,
+    WALL,
+    OBSTACLE,
+    BOMB_COLOR,
+    BOMB_TEXT_COLOR,
+    BOMB_EXPLOSION_RANGE,
+    BOMBER_COLORS,
+    ENEMY_COLOR,
+    MOB_COLOR,
+    TEXT_COLOR,
+    UI_BACKGROUND
+)
 
 
 class Renderer:
@@ -77,30 +90,44 @@ class Renderer:
     def _render_walls(self, walls: List[Tuple[int, int]], visible_area: Tuple[int, int, int, int]) -> None:
         """Отрисовать неразрушаемые стены только в видимой области"""
         cell_size = self.camera.cell_size
+        screen_width, screen_height = self.screen.get_size()
+        ui_height = 120  # Высота UI панели
+        
         for x, y in walls:
             if self.camera.is_position_visible(x, y, visible_area):
                 screen_x, screen_y = self.camera.world_to_screen(x, y, visible_area)
-                rect = pygame.Rect(
-                    screen_x + 1,
-                    screen_y + 1,
-                    cell_size - 2,
-                    cell_size - 2
-                )
-                pygame.draw.rect(self.screen, WALL, rect)
+                
+                # Проверяем, что стена попадает в видимую область экрана (исключая UI)
+                if (screen_x + cell_size >= 0 and screen_x < screen_width and
+                    screen_y + cell_size >= 0 and screen_y < screen_height - ui_height):
+                    rect = pygame.Rect(
+                        screen_x + 1,
+                        screen_y + 1,
+                        cell_size - 2,
+                        cell_size - 2
+                    )
+                    pygame.draw.rect(self.screen, WALL, rect)
     
     def _render_obstacles(self, obstacles: List[Tuple[int, int]], visible_area: Tuple[int, int, int, int]) -> None:
         """Отрисовать разрушаемые препятствия только в видимой области"""
         cell_size = self.camera.cell_size
+        screen_width, screen_height = self.screen.get_size()
+        ui_height = 120  # Высота UI панели
+        
         for x, y in obstacles:
             if self.camera.is_position_visible(x, y, visible_area):
                 screen_x, screen_y = self.camera.world_to_screen(x, y, visible_area)
-                rect = pygame.Rect(
-                    screen_x + 1,
-                    screen_y + 1,
-                    cell_size - 2,
-                    cell_size - 2
-                )
-                pygame.draw.rect(self.screen, OBSTACLE, rect)
+                
+                # Проверяем, что препятствие попадает в видимую область экрана (исключая UI)
+                if (screen_x + cell_size >= 0 and screen_x < screen_width and
+                    screen_y + cell_size >= 0 and screen_y < screen_height - ui_height):
+                    rect = pygame.Rect(
+                        screen_x + 1,
+                        screen_y + 1,
+                        cell_size - 2,
+                        cell_size - 2
+                    )
+                    pygame.draw.rect(self.screen, OBSTACLE, rect)
     
     def _render_bombs(self, bombs: list, visible_area: Tuple[int, int, int, int]) -> None:
         """Отрисовать бомбы только в видимой области"""

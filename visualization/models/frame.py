@@ -61,7 +61,15 @@ class Frame:
     
     def validate(self) -> bool:
         """Проверка корректности данных кадра"""
+        # Проверка типа и размера map_size
+        if not isinstance(self.map_size, (tuple, list)) or len(self.map_size) != 2:
+            return False
+        
         width, height = self.map_size
+        
+        # Проверка типов размеров
+        if not isinstance(width, int) or not isinstance(height, int):
+            return False
         
         # Проверка размеров
         if width <= 0 or height <= 0:
@@ -76,7 +84,18 @@ class Frame:
             [mob.pos for mob in self.mobs]
         )
         
-        for x, y in all_positions:
+        for pos in all_positions:
+            # Проверка типа позиции
+            if not isinstance(pos, (tuple, list)) or len(pos) != 2:
+                return False
+            
+            x, y = pos
+            
+            # Проверка типов координат
+            if not isinstance(x, int) or not isinstance(y, int):
+                return False
+            
+            # Проверка границ
             if not (0 <= x < width and 0 <= y < height):
                 return False
         

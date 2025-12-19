@@ -2,11 +2,15 @@
 
 import pygame
 import json
+import logging
 from typing import Optional
 from frame_manager import FrameManager
 from renderer import Renderer
 from camera import Camera
 from models.frame import Frame
+
+# Настройка логирования
+logger = logging.getLogger(__name__)
 
 
 class Visualizer:
@@ -55,10 +59,16 @@ class Visualizer:
             if (self.frame_manager.current_index == -1 or 
                 self.frame_manager.current_index == len(self.frame_manager.frames) - 2):
                 self.frame_manager.current_index = len(self.frame_manager.frames) - 1
-            # Обновляем размер окна под новый кадр
-            self._resize_window_if_needed()
+            # Размер окна устанавливается только при первом кадре, далее остается фиксированным
+            if len(self.frame_manager.frames) == 1:
+                self._resize_window_if_needed()
+            logger.info(f"Кадр успешно добавлен. Всего кадров: {len(self.frame_manager.frames)}")
+        except ValueError as e:
+            logger.error(f"Ошибка валидации кадра: {e}")
+            raise
         except Exception as e:
-            print(f"Ошибка при добавлении кадра: {e}")
+            logger.error(f"Неожиданная ошибка при добавлении кадра: {e}", exc_info=True)
+            raise
     
     def add_frame_from_json_string(self, json_string: str) -> None:
         """Добавить кадр из JSON строки"""
@@ -66,9 +76,11 @@ class Visualizer:
             json_data = json.loads(json_string)
             self.add_frame_from_json(json_data)
         except json.JSONDecodeError as e:
-            print(f"Ошибка парсинга JSON: {e}")
+            logger.error(f"Ошибка парсинга JSON: {e}")
+            raise
         except Exception as e:
-            print(f"Ошибка при добавлении кадра: {e}")
+            logger.error(f"Ошибка при добавлении кадра из строки: {e}", exc_info=True)
+            raise
     
     def handle_events(self) -> bool:
         """
@@ -97,27 +109,27 @@ class Visualizer:
                 elif event.key == pygame.K_RIGHT or event.key == pygame.K_d:
                     self.frame_manager.stop_playback()
                     self.frame_manager.next_frame()
-                    self._resize_window_if_needed()
+                    # Не изменяем размер окна при навигации - размер остается фиксированным
                 
                 elif event.key == pygame.K_LEFT or event.key == pygame.K_a:
                     self.frame_manager.stop_playback()
                     self.frame_manager.previous_frame()
-                    self._resize_window_if_needed()
+                    # Не изменяем размер окна при навигации - размер остается фиксированным
                 
                 # Сброс к первому кадру
                 elif event.key == pygame.K_r:
                     self.frame_manager.stop_playback()
                     self.frame_manager.go_to_first()
-                    self._resize_window_if_needed()
+                    # Не изменяем размер окна при сбросе - размер остается фиксированным
                 
                 # Зум клавиатурой
                 elif event.key == pygame.K_PLUS or event.key == pygame.K_EQUALS:
                     self.camera.zoom_in()
-                    self._resize_window_if_needed()
+                    # Не изменяем размер окна при зуме - только масштаб отрисовки
                 
                 elif event.key == pygame.K_MINUS:
                     self.camera.zoom_out()
-                    self._resize_window_if_needed()
+                    # Не изменяем размер окна при зуме - только масштаб отрисовки
                 
                 # Изменение скорости воспроизведения
                 elif event.key == pygame.K_PAGEUP:
@@ -136,7 +148,7 @@ class Visualizer:
                     self.camera.zoom_in()
                 else:
                     self.camera.zoom_out()
-                self._resize_window_if_needed()
+                # Не изменяем размер окна при зуме - только масштаб отрисовки
         
         return True
     
@@ -153,8 +165,23 @@ class Visualizer:
             new_height = max(new_height, min_height)
             
             # Изменяем размер окна только если он значительно отличается
+            # или если пользователь не изменял размер вручную
             current_width, current_height = self.screen.get_size()
-            if abs(new_width - current_width) > 50 or abs(new_height - current_height) > 50:
+            threshold = 50
+            if (abs(new_width - current_width) > threshold or 
+                abs(new_height - current_height) > threshold):
+                # Проверяем, что новый размер не слишком большой (максимум 80% экрана)
+                try:
+                    display_info = pygame.display.Info()
+                    max_width = int(display_info.current_w * 0.8)
+                    max_height = int(display_info.current_h * 0.8)
+                    new_width = min(new_width, max_width)
+                    new_height = min(new_height, max_height)
+                except:
+                    # Если не удалось получить информацию о дисплее, используем разумные лимиты
+                    new_width = min(new_width, 1920)
+                    new_height = min(new_height, 1080)
+                
                 self.screen = pygame.display.set_mode((new_width, new_height), pygame.RESIZABLE)
     
     def update(self) -> None:
@@ -162,8 +189,8 @@ class Visualizer:
         if self.frame_manager.is_playing:
             current_time = pygame.time.get_ticks()
             if self.frame_manager.update(current_time):
-                # Если переключился кадр, обновить размер окна
-                self._resize_window_if_needed()
+                # При автоматическом воспроизведении размер окна не меняется
+                pass
     
     def draw(self) -> None:
         """Отрисовать текущее состояние"""

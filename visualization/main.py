@@ -3,8 +3,12 @@
 import sys
 import json
 
-# Импорт визуализатора
-from visualizer import Visualizer
+# Импорт визуализатора (поддержка обоих вариантов запуска)
+try:
+    from visualizer import Visualizer
+except ImportError:
+    # Если запускается напрямую, используем абсолютный импорт
+    from visualizer import Visualizer
 
 
 def load_json_from_file(filepath: str) -> dict:

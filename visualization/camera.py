@@ -7,7 +7,7 @@ class Camera:
     """Камера для управления видимой областью и зумом"""
     
     # Радиус видимости юнита (в клетках)
-    VISIBILITY_RADIUS = 5
+    VISIBILITY_RADIUS = 10  # Увеличен для лучшей видимости стен
     
     def __init__(self, base_cell_size: int = 20):
         """
@@ -35,10 +35,8 @@ class Camera:
         Returns:
             (min_x, min_y, max_x, max_y) - границы видимой области в клетках
         """
-        alive_bombers = [b for b in bombers if b.alive]
-        
-        if not alive_bombers:
-            # Если нет живых юнитов, возвращаем область вокруг (0, 0)
+        if not bombers:
+            # Если список пустой, возвращаем область вокруг (0, 0)
             return (
                 -self.VISIBILITY_RADIUS,
                 -self.VISIBILITY_RADIUS,
@@ -46,18 +44,41 @@ class Camera:
                 self.VISIBILITY_RADIUS
             )
         
+        alive_bombers = [b for b in bombers if b.alive]
+        
+        if not alive_bombers:
+            # Если нет живых юнитов, используем позиции всех бомберов (включая мертвых)
+            # для определения видимой области
+            all_bombers = bombers
+        else:
+            all_bombers = alive_bombers
+        
         # Находим минимальные и максимальные координаты с учетом радиуса видимости
         min_x = float('inf')
         min_y = float('inf')
         max_x = float('-inf')
         max_y = float('-inf')
         
-        for bomber in alive_bombers:
+        for bomber in all_bombers:
+            if not hasattr(bomber, 'pos') or not bomber.pos:
+                continue
             x, y = bomber.pos
+            # Проверяем, что координаты валидны
+            if not isinstance(x, (int, float)) or not isinstance(y, (int, float)):
+                continue
             min_x = min(min_x, x - self.VISIBILITY_RADIUS)
             min_y = min(min_y, y - self.VISIBILITY_RADIUS)
             max_x = max(max_x, x + self.VISIBILITY_RADIUS)
             max_y = max(max_y, y + self.VISIBILITY_RADIUS)
+        
+        # Если все координаты остались бесконечными, возвращаем область вокруг (0, 0)
+        if min_x == float('inf') or min_y == float('inf'):
+            return (
+                -self.VISIBILITY_RADIUS,
+                -self.VISIBILITY_RADIUS,
+                self.VISIBILITY_RADIUS,
+                self.VISIBILITY_RADIUS
+            )
         
         # Добавляем небольшой отступ
         padding = 2
