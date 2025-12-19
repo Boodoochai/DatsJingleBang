@@ -143,13 +143,15 @@ def find_nearest_safe_distance(cell: List[int], game_data: Dict[str, Any]) -> Op
     # if not obstacles:
     #     return None
 
-    # Если начальная клетка сама является препятствием, возвращаем 0
-    if not is_cell_very_scary(x, y, arena.get('bombs', [])):
-        return 0
 
     # Если начальная клетка является стеной, возвращаем None
     if (x, y) in walls:
         return None
+
+    # Если начальная клетка сама является препятствием, возвращаем 0
+    if not is_cell_very_scary(x, y, arena.get('bombs', [])):
+        return 0
+
 
     # Инициализация BFS
     queue = deque([(x, y, 0)])
