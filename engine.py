@@ -114,8 +114,8 @@ def start():
         print('-' * 40)
         round_st_time = time.time()
 
-        while time.time() - last_move_req < 0.51:
-            time.sleep(0.51 - (time.time() - last_move_req))
+        # while time.time() - last_move_req < 0.51:
+        #     time.sleep(0.51 - (time.time() - last_move_req))
         print("Получение арены...")
         st_time = time.time()
         do_cool_stuff(deq)
