@@ -108,7 +108,8 @@ def start():
 
         add_frame_to_game(arena, extract_trailing_digits(next_round_name))
 
-
+        if time.time() - st_time < 0.35:
+            time.sleep(0.35 - (time.time() - st_time))
         print("Получение логов...")
         st_time = time.time()
         logs = requester.get_logs()
@@ -121,6 +122,8 @@ def start():
         # print(json.dumps(logs, indent=2, ensure_ascii=False))
         print('Запрос логов занял:', time.time() - st_time, 'секунд.')
 
+        if time.time() - st_time < 0.35:
+            time.sleep(0.35 - (time.time() - st_time))
         print("Получение boosters...")
         st_time = time.time()
         boosters = requester.get_booster()
@@ -133,6 +136,8 @@ def start():
         # print(json.dumps(logs, indent=2, ensure_ascii=False))
         print('Запрос boosters занял:', time.time() - st_time, 'секунд.')
 
+        if time.time() - st_time < 0.35:
+            time.sleep(0.35 - (time.time() - st_time))
         print('Вычилсение ходов...')
         st_time = time.time()
         moves, booster = LogicHandler.do_logic(arena, logs, boosters)
@@ -141,6 +146,8 @@ def start():
         # moves_log.info(moves)
 
         if booster is not None:
+            if time.time() - st_time < 0.35:
+                time.sleep(0.35 - (time.time() - st_time))
             print("Отправка бустера...")
             st_time = time.time()
             response = requester.send_booster(booster)
@@ -149,6 +156,8 @@ def start():
             # print(json.dumps(response, indent=2, ensure_ascii=False))
             print('Отпрака бустера заняла:', time.time() - st_time, 'секунд.')
 
+        if time.time() - st_time < 0.35:
+            time.sleep(0.35 - (time.time() - st_time))
         print("Отправка ходов...")
         st_time = time.time()
         response = requester.send_moves(moves)
@@ -167,7 +176,7 @@ def start():
         round_duration = time.time() - round_st_time
         print('На ход потрачено:', round_duration, 'секунд.')
         print('Текущий счёт:', arena['raw_score'])
-        time.sleep(1)
+        time.sleep(0.35)
         print('-' * 40)
         if time.time() > next_round_end_time:
             return
