@@ -45,6 +45,7 @@ class DirectionManager:
             Список кортежей (расстояние, направление), отсортированный по возрастанию расстояния
         """
         nnapr = []
+        random.shuffle(self.DIRECTIONS)
         for direction in self.DIRECTIONS:
             next_x = pos[0] + direction[0]
             next_y = pos[1] + direction[1]

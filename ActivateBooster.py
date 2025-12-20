@@ -54,10 +54,15 @@ def activate_booster(player_state):
             if i['type'] == 'bomb_delay' and player_state['state']['points'] >= i['cost']:
                 activ['booster'] = 'bomb_delay'
                 return activ
-    else:
+    elif player_state['state']['view'] == 7:
         for i in player_state['available']:
-            if i['type'] == 'bombers_count' and player_state['state']['points'] >= i['cost']:
-                activ['booster'] = 'bombers_count'
+            if i['type'] == 'vision' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'vision'
+                return activ
+    elif player_state['state']['view'] == 9:
+        for i in player_state['available']:
+            if i['type'] == 'vision' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'vision'
                 return activ
 
     # random.shuffle(player_state['available'])

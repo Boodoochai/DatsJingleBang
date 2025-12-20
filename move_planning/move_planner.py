@@ -13,6 +13,7 @@ from .strategies.self_destruction_strategy import SelfDestructionStrategy
 from .strategies.obstacle_hunting_strategy import ObstacleHuntingStrategy
 from .strategies.centroid_avoidance_strategy import CentroidAvoidanceStrategy
 from .strategies.random_move_strategy import RandomMoveStrategy
+from .strategies.directional_move_strategy import DirectionalMoveStrategy
 
 
 class MovePlanner:
@@ -42,8 +43,7 @@ class MovePlanner:
             SelfDestructionStrategy(game_state, self.validator, self.path_builder),
             EscapeStrategy(game_state, self.validator, self.path_builder, self.direction_manager),
             ObstacleHuntingStrategy(game_state, self.validator, self.path_builder, self.direction_manager),
-            CentroidAvoidanceStrategy(game_state, self.validator, self.path_builder, self.direction_manager),
-            RandomMoveStrategy(game_state, self.validator, self.path_builder)
+            DirectionalMoveStrategy(game_state, self.validator, self.path_builder, self.direction_manager),
         ]
     
     def make_move(self) -> Dict[str, Any]:
