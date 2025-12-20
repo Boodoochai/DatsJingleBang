@@ -3,6 +3,7 @@
 Каждый бомбер движется в направлении, определяемом его индексом k.
 """
 
+from random import randint
 from typing import Dict, Any, List, Tuple
 from .base_strategy import MoveStrategy
 
@@ -102,6 +103,8 @@ class DirectionalMoveStrategy(MoveStrategy):
         
         Для бомбера с индексом k выбирает k-ый вектор направления,
         умножает его на множитель (1, 2, 3...) пока не найдет доступную клетку.
+        Если путь к целевой клетке не найден (например, упёрлись в стену),
+        пробует обратное направление (с минусами) от того же target.
         Если клетка доступна на расстоянии MAX_MULTIPLIER * BASE_DISTANCE,
         останавливается и не делает ход.
         
@@ -146,6 +149,31 @@ class DirectionalMoveStrategy(MoveStrategy):
                 # Нашли доступную клетку, строим к ней путь
                 target_pos = [target_x, target_y]
                 path = self.path_builder.build_path_to_target(start_pos, target_pos)
+                if not path:
+                    # Создаем новый target с обратным направлением
+                    reverse_target_x = start_x + dx * multiplier
+                    reverse_target_y = start_y - dy * multiplier
+                    reverse_target_pos = [reverse_target_x, reverse_target_y]
+                    # Пробуем построить путь к обратному target
+                    path = self.path_builder.build_path_to_target(start_pos, reverse_target_pos)
+                
+                if not path:
+                    # Создаем новый target с обратным направлением
+                    reverse_target_x = start_x - dx * multiplier
+                    reverse_target_y = start_y + dy * multiplier
+                    reverse_target_pos = [reverse_target_x, reverse_target_y]
+                    # Пробуем построить путь к обратному target
+                    path = self.path_builder.build_path_to_target(start_pos, reverse_target_pos)
+                # Если путь не найден (пустой), пробуем обратное направление (с минусами)
+                if not path:
+                    dx, dy = self.direction_vectors[randint(1, 100) % len(self.direction_vectors)]
+                    # Создаем новый target с обратным направлением
+                    reverse_target_x = start_x - dx * multiplier
+                    reverse_target_y = start_y - dy * multiplier
+                    reverse_target_pos = [reverse_target_x, reverse_target_y]
+                    # Пробуем построить путь к обратному target
+                    path = self.path_builder.build_path_to_target(start_pos, reverse_target_pos)
+                
                 bomber_move['path'] = path
                 return bomber_move
         
