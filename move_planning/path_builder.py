@@ -3,7 +3,8 @@
 """
 
 import random
-from typing import List, Optional
+from collections import deque
+from typing import List, Optional, Dict, Tuple
 from .cell_validator import CellValidator
 
 
@@ -66,50 +67,89 @@ class PathBuilder:
     def build_path_to_target(self, start_pos: List[int], 
                             target_pos: List[int]) -> List[List[int]]:
         """
-        Строит путь к цели пошагово (для случайного движения).
+        Строит путь к цели используя BFS (breadth-first search) с обходом стен.
         
-        Двигается сначала по одной оси, затем по другой.
+        Использует алгоритм поиска в ширину для нахождения кратчайшего пути,
+        который обходит стены, препятствия и бомбы.
         
         Args:
             start_pos: Начальная позиция [x, y]
             target_pos: Целевая позиция [x, y]
         
         Returns:
-            Список координат пути
+            Список координат пути от старта до цели (не включая старт) или пустой список,
+            если путь невозможен
         """
-        path = []
-        x, y = start_pos[0], start_pos[1]
+        start_x, start_y = start_pos[0], start_pos[1]
         target_x, target_y = target_pos[0], target_pos[1]
         
-        # Двигаемся по обеим осям одновременно (случайный выбор)
-        while x != target_x and y != target_y:
-            if random.randint(0, 1):
-                if x < target_x:
-                    x += 1
-                else:
-                    x -= 1
-                path.append([x, y])
-            else:
-                if y < target_y:
-                    y += 1
-                else:
-                    y -= 1
-                path.append([x, y])
+        # Если старт и цель совпадают, возвращаем пустой путь
+        if start_x == target_x and start_y == target_y:
+            return []
         
-        # Двигаемся по оставшейся оси X
-        while x != target_x:
-            if x < target_x:
-                x += 1
-            else:
-                x -= 1
-            path.append([x, y])
+        # Проверяем, что стартовая и целевая позиции валидны
+        if not self.validator.is_valid_cell(start_x, start_y):
+            return []
+        if not self.validator.is_valid_cell(target_x, target_y):
+            return []
         
-        # Двигаемся по оставшейся оси Y
-        while y != target_y:
-            if y < target_y:
-                y += 1
-            else:
-                y -= 1
-            path.append([x, y])
+        # Инициализация BFS
+        queue = deque([(start_x, start_y)])
+        visited = {(start_x, start_y)}
+        parent: Dict[Tuple[int, int], Optional[Tuple[int, int]]] = {
+            (start_x, start_y): None
+        }
+        
+        # Ортогональные направления движения
+        directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]  # вверх, вниз, вправо, влево
+        
+        # BFS поиск пути
+        found = False
+        while queue:
+            current_x, current_y = queue.popleft()
+            
+            # Если достигли цели, останавливаемся
+            if current_x == target_x and current_y == target_y:
+                found = True
+                break
+            
+            # Проверяем все соседние клетки
+            for dx, dy in directions:
+                next_x = current_x + dx
+                next_y = current_y + dy
+                next_pos = (next_x, next_y)
+                
+                # Пропускаем уже посещенные клетки
+                if next_pos in visited:
+                    continue
+                
+                # Проверяем, что клетка валидна (в пределах карты, не стена, не препятствие, не бомба)
+                if not self.validator.is_valid_cell(next_x, next_y):
+                    continue
+                
+                # Добавляем клетку в очередь и отмечаем как посещенную
+                visited.add(next_pos)
+                parent[next_pos] = (current_x, current_y)
+                queue.append(next_pos)
+        
+        # Если путь не найден, возвращаем пустой список
+        if not found:
+            return []
+        
+        # Восстанавливаем путь от цели к старту
+        path = []
+        current = (target_x, target_y)
+        
+        while current is not None:
+            path.append([current[0], current[1]])
+            current = parent[current]
+        
+        # Инвертируем путь, чтобы он шел от старта к цели
+        path.reverse()
+        
+        # Удаляем стартовую позицию из пути (она не нужна, так как мы уже там находимся)
+        if path and path[0] == [start_x, start_y]:
+            path.pop(0)
         
         return path
+
