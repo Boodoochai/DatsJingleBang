@@ -488924,5 +488924,4261 @@
     "code": 0,
     "errors": [],
     "raw_score": 459
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          2,
+          55
+        ],
+        [
+          10,
+          57
+        ],
+        [
+          10,
+          61
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          10,
+          58
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          10,
+          60
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          7,
+          55
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          8,
+          55
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          10,
+          59
+        ]
+      ],
+      "bombs": [
+        {
+          "pos": [
+            6,
+            56
+          ],
+          "timer": 6.127826654,
+          "range": 4
+        }
+      ]
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          6,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          7,
+          60
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          10,
+          61
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          7,
+          55
+        ],
+        [
+          10,
+          57
+        ],
+        [
+          10,
+          58
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          8,
+          55
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          10,
+          59
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          10,
+          60
+        ]
+      ],
+      "bombs": [
+        {
+          "pos": [
+            6,
+            56
+          ],
+          "timer": 5.482313662,
+          "range": 4
+        }
+      ]
+    },
+    "enemies": [
+      {
+        "id": "3cf37946-a789-a888-64d6-39972611775e",
+        "pos": [
+          1,
+          58
+        ],
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          5,
+          63
+        ],
+        [
+          8,
+          55
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          10,
+          59
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          7,
+          55
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          7,
+          60
+        ]
+      ],
+      "bombs": [
+        {
+          "pos": [
+            6,
+            56
+          ],
+          "timer": 4.431210991,
+          "range": 4
+        }
+      ]
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          5,
+          59
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          9,
+          60
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          5,
+          63
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          7,
+          55
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          8,
+          55
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          10,
+          59
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          5,
+          58
+        ]
+      ],
+      "bombs": [
+        {
+          "pos": [
+            6,
+            56
+          ],
+          "timer": 3.811923098,
+          "range": 4
+        }
+      ]
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          4,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          4,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          4,
+          60
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          4,
+          60
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          4,
+          60
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          4,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          5,
+          55
+        ],
+        [
+          7,
+          55
+        ],
+        [
+          8,
+          55
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          0,
+          61
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          62
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          4,
+          65
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          5,
+          63
+        ],
+        [
+          3,
+          55
+        ]
+      ],
+      "bombs": [
+        {
+          "pos": [
+            6,
+            56
+          ],
+          "timer": 2.763664147,
+          "range": 4
+        }
+      ]
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          4,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          4,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          4,
+          60
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          4,
+          60
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          4,
+          60
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          4,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          0,
+          61
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          8,
+          55
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          5,
+          63
+        ],
+        [
+          4,
+          65
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          7,
+          55
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          0,
+          62
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          0,
+          58
+        ]
+      ],
+      "bombs": [
+        {
+          "pos": [
+            6,
+            56
+          ],
+          "timer": 2.126952287,
+          "range": 4
+        }
+      ]
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          3,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          3,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          5,
+          61
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          3,
+          61
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          3,
+          61
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          3,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          5,
+          55
+        ],
+        [
+          7,
+          55
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          2,
+          65
+        ],
+        [
+          5,
+          65
+        ],
+        [
+          0,
+          65
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          10,
+          61
+        ],
+        [
+          3,
+          65
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          6,
+          65
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          5,
+          63
+        ],
+        [
+          0,
+          53
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          5,
+          66
+        ],
+        [
+          5,
+          53
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          7,
+          65
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          0,
+          61
+        ],
+        [
+          4,
+          65
+        ],
+        [
+          8,
+          65
+        ],
+        [
+          0,
+          62
+        ]
+      ],
+      "bombs": [
+        {
+          "pos": [
+            6,
+            56
+          ],
+          "timer": 1.098407491,
+          "range": 4
+        }
+      ]
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          3,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          3,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          5,
+          61
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          3,
+          61
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          3,
+          61
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          3,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          0,
+          54
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          3,
+          65
+        ],
+        [
+          6,
+          65
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          7,
+          55
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          0,
+          65
+        ],
+        [
+          0,
+          53
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          5,
+          65
+        ],
+        [
+          7,
+          65
+        ],
+        [
+          5,
+          53
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          8,
+          65
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          10,
+          61
+        ],
+        [
+          5,
+          63
+        ],
+        [
+          5,
+          66
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          0,
+          61
+        ],
+        [
+          2,
+          65
+        ],
+        [
+          4,
+          65
+        ],
+        [
+          0,
+          62
+        ]
+      ],
+      "bombs": [
+        {
+          "pos": [
+            6,
+            56
+          ],
+          "timer": 0.45368237,
+          "range": 4
+        }
+      ]
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          2,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          2,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          6,
+          62
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          2,
+          62
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          2,
+          62
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          2,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          5,
+          63
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          0,
+          61
+        ],
+        [
+          10,
+          60
+        ],
+        [
+          0,
+          65
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          10,
+          59
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          10,
+          61
+        ],
+        [
+          4,
+          65
+        ],
+        [
+          5,
+          65
+        ],
+        [
+          6,
+          65
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          10,
+          62
+        ],
+        [
+          3,
+          65
+        ],
+        [
+          7,
+          65
+        ],
+        [
+          8,
+          65
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          0,
+          66
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          2,
+          65
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          10,
+          63
+        ],
+        [
+          5,
+          66
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          62
+        ],
+        [
+          9,
+          60
+        ]
+      ],
+      "bombs": []
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          2,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          2,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          6,
+          62
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          2,
+          62
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          2,
+          62
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          2,
+          58
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          5,
+          64
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          7,
+          65
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          10,
+          63
+        ],
+        [
+          0,
+          61
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          10,
+          60
+        ],
+        [
+          5,
+          65
+        ],
+        [
+          0,
+          62
+        ],
+        [
+          10,
+          61
+        ],
+        [
+          3,
+          65
+        ],
+        [
+          8,
+          65
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          2,
+          65
+        ],
+        [
+          4,
+          65
+        ],
+        [
+          6,
+          65
+        ],
+        [
+          5,
+          66
+        ],
+        [
+          0,
+          65
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          10,
+          59
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          10,
+          62
+        ],
+        [
+          5,
+          63
+        ],
+        [
+          0,
+          66
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "bombs": []
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          1,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          1,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          7,
+          63
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          1,
+          63
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          1,
+          63
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          1,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          2,
+          65
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          10,
+          59
+        ],
+        [
+          10,
+          60
+        ],
+        [
+          5,
+          63
+        ],
+        [
+          0,
+          62
+        ],
+        [
+          11,
+          60
+        ],
+        [
+          10,
+          61
+        ],
+        [
+          10,
+          62
+        ],
+        [
+          10,
+          63
+        ],
+        [
+          5,
+          67
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          0,
+          66
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          4,
+          65
+        ],
+        [
+          8,
+          65
+        ],
+        [
+          10,
+          67
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          6,
+          65
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          0,
+          67
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          3,
+          65
+        ],
+        [
+          0,
+          53
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          5,
+          66
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          5,
+          65
+        ],
+        [
+          7,
+          65
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          0,
+          61
+        ],
+        [
+          0,
+          65
+        ]
+      ],
+      "bombs": []
+    },
+    "enemies": [
+      {
+        "id": "3cf37946-a789-a888-64d6-39972611775e",
+        "pos": [
+          1,
+          53
+        ],
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          1,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          1,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          7,
+          63
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          1,
+          63
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          1,
+          63
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          1,
+          57
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          2,
+          65
+        ],
+        [
+          0,
+          67
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          5,
+          67
+        ],
+        [
+          10,
+          67
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          0,
+          53
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          0,
+          61
+        ],
+        [
+          10,
+          61
+        ],
+        [
+          3,
+          65
+        ],
+        [
+          0,
+          65
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          10,
+          59
+        ],
+        [
+          10,
+          60
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          11,
+          60
+        ],
+        [
+          5,
+          65
+        ],
+        [
+          0,
+          66
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          10,
+          62
+        ],
+        [
+          5,
+          63
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          6,
+          65
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          4,
+          65
+        ],
+        [
+          7,
+          65
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          10,
+          63
+        ],
+        [
+          8,
+          65
+        ],
+        [
+          5,
+          66
+        ],
+        [
+          0,
+          62
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "bombs": []
+    },
+    "enemies": [
+      {
+        "id": "3cf37946-a789-a888-64d6-39972611775e",
+        "pos": [
+          1,
+          56
+        ],
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          2,
+          56
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          2,
+          56
+        ],
+        "armor": 5,
+        "bombs_available": 0,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          8,
+          64
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          2,
+          64
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          2,
+          64
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          2,
+          56
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          0,
+          62
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          4,
+          65
+        ],
+        [
+          0,
+          65
+        ],
+        [
+          2,
+          65
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          12,
+          65
+        ],
+        [
+          3,
+          65
+        ],
+        [
+          0,
+          67
+        ],
+        [
+          0,
+          68
+        ],
+        [
+          5,
+          52
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          10,
+          61
+        ],
+        [
+          5,
+          68
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          53
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          5,
+          63
+        ],
+        [
+          5,
+          67
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          11,
+          60
+        ],
+        [
+          10,
+          62
+        ],
+        [
+          10,
+          67
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          8,
+          65
+        ],
+        [
+          10,
+          68
+        ],
+        [
+          0,
+          66
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          10,
+          63
+        ],
+        [
+          5,
+          65
+        ],
+        [
+          6,
+          65
+        ],
+        [
+          7,
+          65
+        ],
+        [
+          5,
+          66
+        ],
+        [
+          5,
+          53
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          10,
+          60
+        ],
+        [
+          0,
+          61
+        ]
+      ],
+      "bombs": [
+        {
+          "pos": [
+            1,
+            57
+          ],
+          "timer": 7.4183167260000005,
+          "range": 6
+        }
+      ]
+    },
+    "enemies": [
+      {
+        "id": "3cf37946-a789-a888-64d6-39972611775e",
+        "pos": [
+          3,
+          59
+        ],
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          2,
+          56
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          2,
+          56
+        ],
+        "armor": 5,
+        "bombs_available": 0,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          8,
+          64
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          2,
+          64
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          2,
+          64
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          2,
+          56
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          0,
+          68
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          11,
+          60
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          3,
+          65
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          8,
+          60
+        ],
+        [
+          10,
+          60
+        ],
+        [
+          10,
+          62
+        ],
+        [
+          5,
+          67
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          5,
+          65
+        ],
+        [
+          6,
+          65
+        ],
+        [
+          2,
+          65
+        ],
+        [
+          0,
+          66
+        ],
+        [
+          5,
+          52
+        ],
+        [
+          0,
+          53
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          10,
+          63
+        ],
+        [
+          12,
+          65
+        ],
+        [
+          5,
+          68
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          7,
+          60
+        ],
+        [
+          10,
+          61
+        ],
+        [
+          5,
+          66
+        ],
+        [
+          0,
+          61
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          5,
+          63
+        ],
+        [
+          4,
+          65
+        ],
+        [
+          7,
+          65
+        ],
+        [
+          10,
+          68
+        ],
+        [
+          0,
+          62
+        ],
+        [
+          5,
+          53
+        ],
+        [
+          10,
+          67
+        ],
+        [
+          0,
+          65
+        ],
+        [
+          0,
+          67
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          8,
+          65
+        ]
+      ],
+      "bombs": [
+        {
+          "pos": [
+            1,
+            57
+          ],
+          "timer": 6.739595883,
+          "range": 6
+        }
+      ]
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-24",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "3fc0baa2-9fbf-4fff-8ed7-17deb171ed7b",
+        "alive": true,
+        "pos": [
+          3,
+          56
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "87b55c54-94ca-4e9d-93c1-70be4745dccc",
+        "alive": true,
+        "pos": [
+          3,
+          56
+        ],
+        "armor": 5,
+        "bombs_available": 0,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "7a41d847-7a1e-45aa-bc75-ee5bb3be7afc",
+        "alive": true,
+        "pos": [
+          9,
+          65
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "5d27c359-cd07-482d-9c1d-e493be343fd3",
+        "alive": true,
+        "pos": [
+          1,
+          65
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "365c84ea-d7de-464a-8288-11245bd235f5",
+        "alive": true,
+        "pos": [
+          1,
+          65
+        ],
+        "armor": 5,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      },
+      {
+        "id": "fd2f61b3-ba79-41b6-940e-e2d3f0767628",
+        "alive": true,
+        "pos": [
+          3,
+          56
+        ],
+        "armor": 5,
+        "bombs_available": 0,
+        "can_move": true,
+        "tier": "top_20",
+        "safe_time": 0
+      }
+    ],
+    "arena": {
+      "obstacles": [],
+      "walls": [
+        [
+          0,
+          55
+        ],
+        [
+          4,
+          55
+        ],
+        [
+          5,
+          55
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          5,
+          64
+        ],
+        [
+          13,
+          65
+        ],
+        [
+          14,
+          65
+        ],
+        [
+          10,
+          68
+        ],
+        [
+          5,
+          58
+        ],
+        [
+          5,
+          63
+        ],
+        [
+          12,
+          65
+        ],
+        [
+          0,
+          62
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          0,
+          59
+        ],
+        [
+          8,
+          65
+        ],
+        [
+          5,
+          66
+        ],
+        [
+          10,
+          67
+        ],
+        [
+          5,
+          68
+        ],
+        [
+          0,
+          61
+        ],
+        [
+          0,
+          53
+        ],
+        [
+          6,
+          55
+        ],
+        [
+          7,
+          55
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          10,
+          62
+        ],
+        [
+          7,
+          65
+        ],
+        [
+          5,
+          67
+        ],
+        [
+          5,
+          52
+        ],
+        [
+          0,
+          54
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          10,
+          69
+        ],
+        [
+          9,
+          70
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          0,
+          65
+        ],
+        [
+          3,
+          65
+        ],
+        [
+          2,
+          55
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          10,
+          63
+        ],
+        [
+          0,
+          66
+        ],
+        [
+          0,
+          68
+        ],
+        [
+          0,
+          69
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          3,
+          55
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          10,
+          61
+        ],
+        [
+          5,
+          62
+        ],
+        [
+          4,
+          65
+        ],
+        [
+          5,
+          65
+        ],
+        [
+          6,
+          65
+        ],
+        [
+          5,
+          53
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          2,
+          65
+        ],
+        [
+          0,
+          67
+        ]
+      ],
+      "bombs": [
+        {
+          "pos": [
+            2,
+            56
+          ],
+          "timer": 7.421365911,
+          "range": 6
+        },
+        {
+          "pos": [
+            1,
+            57
+          ],
+          "timer": 5.746527368,
+          "range": 6
+        }
+      ]
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 414
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-25",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "e63b57d5-d3f7-4077-b14b-8301ea98a8af",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "unranked",
+        "safe_time": 4972
+      },
+      {
+        "id": "b0cf0b1f-e462-45be-8352-e8949849dc7d",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "unranked",
+        "safe_time": 4971
+      },
+      {
+        "id": "a73e8310-1be5-4aad-87c3-2336570a6deb",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "unranked",
+        "safe_time": 4971
+      },
+      {
+        "id": "3e39f5d3-3f9c-42f1-81e1-b99f26ac52f1",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "unranked",
+        "safe_time": 4971
+      },
+      {
+        "id": "d31fb360-e418-458d-b7df-81a92ab5e6f4",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "unranked",
+        "safe_time": 4971
+      },
+      {
+        "id": "eb60e5fa-5c6d-4b0e-90a2-8604f329176d",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": true,
+        "tier": "unranked",
+        "safe_time": 4971
+      }
+    ],
+    "arena": {
+      "obstacles": [
+        [
+          128,
+          1
+        ],
+        [
+          121,
+          3
+        ],
+        [
+          121,
+          5
+        ],
+        [
+          122,
+          5
+        ],
+        [
+          118,
+          1
+        ],
+        [
+          120,
+          1
+        ],
+        [
+          119,
+          1
+        ],
+        [
+          125,
+          1
+        ],
+        [
+          127,
+          1
+        ],
+        [
+          124,
+          5
+        ],
+        [
+          121,
+          1
+        ],
+        [
+          127,
+          2
+        ],
+        [
+          126,
+          5
+        ],
+        [
+          123,
+          6
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          120,
+          5
+        ]
+      ],
+      "walls": [
+        [
+          119,
+          0
+        ],
+        [
+          120,
+          0
+        ],
+        [
+          124,
+          0
+        ],
+        [
+          122,
+          0
+        ],
+        [
+          123,
+          0
+        ],
+        [
+          126,
+          0
+        ],
+        [
+          120,
+          2
+        ],
+        [
+          126,
+          2
+        ],
+        [
+          125,
+          0
+        ],
+        [
+          127,
+          0
+        ],
+        [
+          124,
+          2
+        ],
+        [
+          122,
+          2
+        ],
+        [
+          121,
+          0
+        ],
+        [
+          120,
+          4
+        ],
+        [
+          122,
+          4
+        ],
+        [
+          124,
+          4
+        ],
+        [
+          126,
+          4
+        ]
+      ],
+      "bombs": []
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 0
+  },
+  {
+    "player": "KB++",
+    "round": "datsjinglebang-test-25",
+    "map_size": [
+      167,
+      167
+    ],
+    "bombers": [
+      {
+        "id": "e63b57d5-d3f7-4077-b14b-8301ea98a8af",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "unranked",
+        "safe_time": 3917
+      },
+      {
+        "id": "b0cf0b1f-e462-45be-8352-e8949849dc7d",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "unranked",
+        "safe_time": 3917
+      },
+      {
+        "id": "a73e8310-1be5-4aad-87c3-2336570a6deb",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "unranked",
+        "safe_time": 3917
+      },
+      {
+        "id": "3e39f5d3-3f9c-42f1-81e1-b99f26ac52f1",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "unranked",
+        "safe_time": 3917
+      },
+      {
+        "id": "d31fb360-e418-458d-b7df-81a92ab5e6f4",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "unranked",
+        "safe_time": 3917
+      },
+      {
+        "id": "eb60e5fa-5c6d-4b0e-90a2-8604f329176d",
+        "alive": true,
+        "pos": [
+          123,
+          1
+        ],
+        "armor": 0,
+        "bombs_available": 1,
+        "can_move": false,
+        "tier": "unranked",
+        "safe_time": 3917
+      }
+    ],
+    "arena": {
+      "obstacles": [
+        [
+          121,
+          5
+        ],
+        [
+          120,
+          1
+        ],
+        [
+          127,
+          1
+        ],
+        [
+          128,
+          1
+        ],
+        [
+          120,
+          5
+        ],
+        [
+          124,
+          5
+        ],
+        [
+          125,
+          1
+        ],
+        [
+          127,
+          2
+        ],
+        [
+          121,
+          3
+        ],
+        [
+          122,
+          5
+        ],
+        [
+          123,
+          6
+        ],
+        [
+          119,
+          1
+        ],
+        [
+          118,
+          1
+        ],
+        [
+          121,
+          1
+        ],
+        [
+          120,
+          3
+        ],
+        [
+          126,
+          5
+        ]
+      ],
+      "walls": [
+        [
+          120,
+          4
+        ],
+        [
+          126,
+          4
+        ],
+        [
+          122,
+          0
+        ],
+        [
+          123,
+          0
+        ],
+        [
+          127,
+          0
+        ],
+        [
+          124,
+          4
+        ],
+        [
+          121,
+          0
+        ],
+        [
+          126,
+          2
+        ],
+        [
+          124,
+          0
+        ],
+        [
+          126,
+          0
+        ],
+        [
+          122,
+          4
+        ],
+        [
+          119,
+          0
+        ],
+        [
+          120,
+          0
+        ],
+        [
+          125,
+          0
+        ],
+        [
+          120,
+          2
+        ],
+        [
+          122,
+          2
+        ],
+        [
+          124,
+          2
+        ]
+      ],
+      "bombs": []
+    },
+    "enemies": [],
+    "mobs": [],
+    "code": 0,
+    "errors": [],
+    "raw_score": 0
   }
 ]

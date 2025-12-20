@@ -104,7 +104,7 @@ def start():
 
     deq = deque()
 
-    prev_boost_req = time.time() - 1
+    prev_boost_req = None
     last_move_req = time.time() - 1
 
     while True:

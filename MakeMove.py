@@ -12,7 +12,8 @@ def is_cell_scary(x, y, bombs):
 def dist_to_others(x, y, bombers):
     s = 0
     for j in bombers:
-        s += abs(x - j['pos'][0]) + abs(y - j['pos'][1])
+        if j['alive']:
+            s += abs(x - j['pos'][0]) + abs(y - j['pos'][1])
     return s
 
 def make_move(game_state):
@@ -142,7 +143,7 @@ def make_move(game_state):
                                 move_made = True
                                 break
                 else:
-                    for j in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
+                    for j in [(1, 0), (0, 1), (0, -1), (-1, 0)]:
                         x = i['pos'][0] + j[0]
                         y = i['pos'][1] + j[1]
                         if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1] \

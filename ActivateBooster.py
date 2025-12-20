@@ -9,14 +9,63 @@ def activate_booster(player_state):
     if player_state is None:
         return None
     radius228 = player_state['state']['bomb_range']
-    random.shuffle(player_state['available'])
-    for i in player_state['available']:
-        if (i['type'] == 'bomb_range' or i['type'] == 'armor') and \
-                player_state['state']['points'] >= i['cost']:
-            if i['type'] == 'bomb_range':
-                radius228 = player_state['state']['bomb_range'] + 1
-            activ['booster'] = i['type']
-            return activ
+    # if player_state['state']['armor'] == 0:
+    #     print(0 // 0)
+    if player_state['state']['armor'] == 0:
+        for i in player_state['available']:
+            if i['type'] == 'armor' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'armor'
+                return activ
+    elif player_state['state']['bombs'] == 1:
+        for i in player_state['available']:
+            if i['type'] == 'bombs' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'bombs'
+                return activ
+    elif player_state['state']['bomb_range'] == 1:
+        for i in player_state['available']:
+            if i['type'] == 'bomb_range' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'bomb_range'
+                radius228 += 1
+                return activ
+    elif player_state['state']['armor'] == 1:
+        for i in player_state['available']:
+            if i['type'] == 'armor' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'armor'
+                return activ
+    elif player_state['state']['bombs'] == 2:
+        for i in player_state['available']:
+            if i['type'] == 'bombs' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'bombs'
+                return activ
+    elif player_state['state']['armor'] == 2:
+        for i in player_state['available']:
+            if i['type'] == 'armor' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'armor'
+                return activ
+    elif player_state['state']['view'] == 5:
+        for i in player_state['available']:
+            if i['type'] == 'view' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'view'
+                return activ
+    elif player_state['state']['bomb_delay'] == 8000:
+        for i in player_state['available']:
+            if i['type'] == 'bomb_delay' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'bomb_delay'
+                return activ
+    else:
+        for i in player_state['available']:
+            if i['type'] == 'bombers' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'bombers'
+                return activ
+
+    # random.shuffle(player_state['available'])
+    # for i in player_state['available']:
+    #     if (i['type'] == 'bomb_range' or i['type'] == 'armor') and \
+    #             player_state['state']['points'] >= i['cost']:
+    #         if i['type'] == 'bomb_range':
+    #             radius228 = player_state['state']['bomb_range'] + 1
+    #         activ['booster'] = i['type']
+    #         return activ
     # if 1 and len(player_state['available']) > 0 and player_state['state']['points'] >= player_state['available'][0]['cost']:
     #     activ['booster'] = player_state['available'][0]['type']
     #     return activ
