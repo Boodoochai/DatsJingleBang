@@ -4,11 +4,12 @@ radius228 = 1
 
 def activate_booster(player_state):
     # armor, bombs, bomb_range, armor, bombs, armor, view, bomb_delay, bombers
-    print(player_state)
     global radius228
     activ = {'booster': 0}
     if player_state is None:
         return None
+    
+    print(player_state)
     radius228 = player_state['state']['bomb_range']
     # if player_state['state']['armor'] == 0:
     #     print(0 // 0)
@@ -19,8 +20,8 @@ def activate_booster(player_state):
                 return activ
     elif player_state['state']['bombs'] == 1:
         for i in player_state['available']:
-            if i['type'] == 'bombs' and player_state['state']['points'] >= i['cost']:
-                activ['booster'] = 'bombs'
+            if i['type'] == 'bomb_count' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'bomb_count'
                 return activ
     elif player_state['state']['bomb_range'] == 1:
         for i in player_state['available']:
@@ -35,8 +36,8 @@ def activate_booster(player_state):
                 return activ
     elif player_state['state']['bombs'] == 2:
         for i in player_state['available']:
-            if i['type'] == 'bombs' and player_state['state']['points'] >= i['cost']:
-                activ['booster'] = 'bombs'
+            if i['type'] == 'bomb_count' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'bomb_count'
                 return activ
     elif player_state['state']['armor'] == 2:
         for i in player_state['available']:
@@ -45,8 +46,8 @@ def activate_booster(player_state):
                 return activ
     elif player_state['state']['view'] == 5:
         for i in player_state['available']:
-            if i['type'] == 'view' and player_state['state']['points'] >= i['cost']:
-                activ['booster'] = 'view'
+            if i['type'] == 'vision' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'vision'
                 return activ
     elif player_state['state']['bomb_delay'] == 8000:
         for i in player_state['available']:
@@ -55,8 +56,8 @@ def activate_booster(player_state):
                 return activ
     else:
         for i in player_state['available']:
-            if i['type'] == 'bombers' and player_state['state']['points'] >= i['cost']:
-                activ['booster'] = 'bombers'
+            if i['type'] == 'bombers_count' and player_state['state']['points'] >= i['cost']:
+                activ['booster'] = 'bombers_count'
                 return activ
 
     # random.shuffle(player_state['available'])
