@@ -1,5 +1,7 @@
 from MakeMove import make_move
+from MakeMoveOOP import make_move_oop
 from ActivateBooster import activate_booster
+from ActivateBoosterNew import activate_booster_range4_delay6k_armor
 
 class LogicHandler:
     @staticmethod
@@ -7,4 +9,4 @@ class LogicHandler:
 
 
 
-        return make_move(arena), activate_booster(boosters)
+        return make_move_oop(arena), activate_booster_range4_delay6k_armor(boosters)

@@ -1,6 +1,7 @@
 import logging
 import os
 import time
+import json
 from collections import deque
 
 from ServerRequestHandler import ServerRequestHandler
@@ -94,6 +95,20 @@ def start():
     print("NEXT ROUND NAME:", next_round_name)
     print("CUR TIME:", time.time())
     print("WAITING FOR:", next_round_time - time.time(), "seconds")
+
+    # Извлекаем номер раунда из имени и обновляем game_config.json
+    round_number = extract_trailing_digits(next_round_name)
+    if round_number:
+        try:
+            config_path = os.path.join('visualization', 'game_config.json')
+            with open(config_path, 'r', encoding='utf-8') as f:
+                config = json.load(f)
+            config['game_number'] = int(round_number)
+            with open(config_path, 'w', encoding='utf-8') as f:
+                json.dump(config, f, indent=4, ensure_ascii=False)
+            print(f"Обновлен номер игры в game_config.json: {round_number}")
+        except Exception as e:
+            print(f"Ошибка при обновлении game_config.json: {e}")
 
     setup_logers(next_round_name)
 
