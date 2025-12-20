@@ -106,67 +106,41 @@ def make_move(game_state):
                  has_enemy_or_mob_nearby(i['pos'], enemies, mobs))):
                 move['bombers'][-1]['bombs'].append(i['pos'])
         else:
-            random.shuffle(napr)
-            # Сортируем направления по расстоянию до ближайшего препятствия через BFS
-            nnapr = []
-            for j in napr:
-                next_x = i['pos'][0] + j[0]
-                next_y = i['pos'][1] + j[1]
-                # Вычисляем расстояние до ближайшего препятствия для этой клетки
-                distance = dist_to_others(next_x, next_y, game_state['bombers'])
-                if distance is None:
-                    distance = 100000  # Если препятствие не найдено, используем большое значение
-                nnapr.append((distance, random.randint(0, 10), j))
-            nnapr.sort(reverse=True)
+            if not i['can_move']:
+                continue
+            rnx, rny = i['pos'][0] + random.randint(-6, 6), i['pos'][1] + random.randint(-6, 6)
             move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
-            # Флаг для отслеживания, был ли сделан ход
-            move_made = False
-            if i['can_move']:
-                if nnapr[0][0] != nnapr[-1][0]:
-                    for j in nnapr:
-                        x = i['pos'][0] + j[2][0]
-                        y = i['pos'][1] + j[2][1]
-                        if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1] \
-                                and [x, y] not in obstacles and [x, y] not in walls and [x,
-                                                                                         y] not in bomb_cells and not is_cell_very_scary(
-                            x, y, bombs):
-                            mx, my = i['pos'][0], i['pos'][1] + j[2][1]
-                            mx2, my2 = i['pos'][0] + j[2][0], i['pos'][1]
-                            if [mx, my] not in obstacles and [mx, my] not in walls and [mx, my] not in bomb_cells:
-                                move['bombers'][-1]['path'].append([mx, my])
-                                move['bombers'][-1]['path'].append([x, y])
-                                move_made = True
-                                break
-                            elif [mx2, my2] not in obstacles and [mx2, my2] not in walls and [mx2, my2] not in bomb_cells:
-                                move['bombers'][-1]['path'].append([mx2, my2])
-                                move['bombers'][-1]['path'].append([x, y])
-                                move_made = True
-                                break
+            x, y = i['pos'][0], i['pos'][1]
+            while x != rnx and y != rny:
+                if random.randint(0, 1):
+                    if x < rnx:
+                        x += 1
+                    else:
+                        x -= 1
+                    move['bombers'][-1]['path'].append([x, y])
                 else:
-                    for j in [(1, 0), (0, 1), (0, -1), (-1, 0)]:
-                        x = i['pos'][0] + j[0]
-                        y = i['pos'][1] + j[1]
-                        if 1 <= x <= game_state['map_size'][0] and 1 <= y <= game_state['map_size'][1] \
-                                and [x, y] not in obstacles and [x, y] not in walls and [x,
-                                                                                         y] not in bomb_cells and not is_cell_very_scary(
-                            x, y, bombs):
-                            mx, my = i['pos'][0], i['pos'][1] + j[1]
-                            mx2, my2 = i['pos'][0] + j[0], i['pos'][1]
-                            if [mx, my] not in obstacles and [mx, my] not in walls and [mx, my] not in bomb_cells:
-                                move['bombers'][-1]['path'].append([mx, my])
-                                move['bombers'][-1]['path'].append([x, y])
-                                move_made = True
-                                break
-                            elif [mx2, my2] not in obstacles and [mx2, my2] not in walls and [mx2, my2] not in bomb_cells:
-                                move['bombers'][-1]['path'].append([mx2, my2])
-                                move['bombers'][-1]['path'].append([x, y])
-                                move_made = True
-                                break
-            # Ставим бомбу только если был сделан ход И рядом есть препятствие ИЛИ враг/моб
-            if (move_made and
-                    i['bombs_available'] > 0 and
-                    i['pos'] not in bombs and
-                    (has_obstacle_nearby(i['pos'], ob, walls, bomb_cells) > 0 or
-                     has_enemy_or_mob_nearby(i['pos'], enemies, mobs))):
+                    if y < rny:
+                        y += 1
+                    else:
+                        y -= 1
+                    move['bombers'][-1]['path'].append([x, y])
+            while x != rnx:
+                if x < rnx:
+                    x += 1
+                else:
+                    x -= 1
+                move['bombers'][-1]['path'].append([x, y])
+            while y != rny:
+                if y < rny:
+                    y += 1
+                else:
+                    y -= 1
+                move['bombers'][-1]['path'].append([x, y])
+            if (i['bombs_available'] > 0 and
+                i['pos'] not in bombs and
+                (has_obstacle_nearby(i['pos'], ob, walls, bomb_cells) > 0 or
+                 has_enemy_or_mob_nearby(i['pos'], enemies, mobs))):
                 move['bombers'][-1]['bombs'].append(i['pos'])
+
+
     return move
