@@ -9,4 +9,4 @@ class LogicHandler:
 
 
 
-        return make_move_oop(arena), activate_booster_range4_delay6k_armor(boosters)
+        return make_move_oop(arena), activate_booster(boosters)

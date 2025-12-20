@@ -60,7 +60,8 @@ class DirectionManager:
                                        obstacles: List[List[int]], 
                                        walls: List[List[int]], 
                                        bomb_cells: List[List[int]],
-                                       game_state_dict: dict) -> List[Tuple]:
+                                       game_state_dict: dict,
+                                       excluded_obstacles: set = None) -> List[Tuple]:
         """
         Возвращает направления, отсортированные по приоритету для охоты на препятствия.
         
@@ -75,6 +76,7 @@ class DirectionManager:
             walls: Список стен
             bomb_cells: Список клеток с бомбами
             game_state_dict: Словарь с данными игры
+            excluded_obstacles: Множество координат препятствий (x, y), которые нужно исключить из поиска
         
         Returns:
             Список кортежей (has_obstacle_nearby, -distance, random_value, direction, obstacle_point),
@@ -84,14 +86,32 @@ class DirectionManager:
         for direction in self.DIRECTIONS:
             next_x = pos[0] + direction[0]
             next_y = pos[1] + direction[1]
-            distance, point = find_nearest_obstacle_distance([next_x, next_y], game_state_dict)
+            distance, point = find_nearest_obstacle_distance(
+                [next_x, next_y], game_state_dict, excluded_obstacles
+            )
             if distance is None:
                 distance = self.DEFAULT_DISTANCE
             
-            has_obstacle = has_obstacle_nearby([next_x, next_y], obstacles, walls, bomb_cells)
+            # Для has_obstacle_nearby также нужно исключить препятствия
+            # Фильтруем obstacles, исключая excluded_obstacles
+            filtered_obstacles = obstacles
+            if excluded_obstacles:
+                excluded_set = set()
+                for obs in excluded_obstacles:
+                    if isinstance(obs, (list, tuple)) and len(obs) >= 2:
+                        excluded_set.add((obs[0], obs[1]))
+                    else:
+                        excluded_set.add(obs)
+                filtered_obstacles = [
+                    obs for obs in obstacles 
+                    if (obs[0], obs[1]) not in excluded_set
+                ]
+            
+            has_obstacle = has_obstacle_nearby([next_x, next_y], filtered_obstacles, walls, bomb_cells)
             random_value = random.randint(0, 10)
             
             nnapr.append((has_obstacle, -distance, random_value, direction, point))
         
         nnapr.sort(reverse=True)
         return nnapr
+

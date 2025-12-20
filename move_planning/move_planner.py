@@ -11,6 +11,7 @@ from .direction_manager import DirectionManager
 from .strategies.escape_strategy import EscapeStrategy
 from .strategies.self_destruction_strategy import SelfDestructionStrategy
 from .strategies.obstacle_hunting_strategy import ObstacleHuntingStrategy
+from .strategies.centroid_avoidance_strategy import CentroidAvoidanceStrategy
 from .strategies.random_move_strategy import RandomMoveStrategy
 
 
@@ -41,6 +42,7 @@ class MovePlanner:
             SelfDestructionStrategy(game_state, self.validator, self.path_builder),
             EscapeStrategy(game_state, self.validator, self.path_builder, self.direction_manager),
             ObstacleHuntingStrategy(game_state, self.validator, self.path_builder, self.direction_manager),
+            CentroidAvoidanceStrategy(game_state, self.validator, self.path_builder, self.direction_manager),
             RandomMoveStrategy(game_state, self.validator, self.path_builder)
         ]
     
@@ -53,14 +55,18 @@ class MovePlanner:
         """
         move = {'bombers': []}
         
+        # Инициализируем множество использованных препятствий для координации целей
+        # между бомберами (чтобы несколько бомберов не выбирали один и тот же ящик)
+        used_obstacles = set()
+        
         for bomber in self.game_state.bombers:
-            bomber_move = self._plan_bomber_move(bomber)
+            bomber_move = self._plan_bomber_move(bomber, used_obstacles)
             if bomber_move:
                 move['bombers'].append(bomber_move)
         
         return move
     
-    def _plan_bomber_move(self, bomber: Dict[str, Any]) -> Dict[str, Any]:
+    def _plan_bomber_move(self, bomber: Dict[str, Any], used_obstacles: set) -> Dict[str, Any]:
         """
         Планирует ход для одного бомбера.
         
@@ -68,6 +74,7 @@ class MovePlanner:
         
         Args:
             bomber: Словарь с данными бомбера
+            used_obstacles: Множество координат препятствий, уже выбранных другими бомберами
         
         Returns:
             Словарь с move бомбера или None если ход невозможен
@@ -81,11 +88,18 @@ class MovePlanner:
         # Выбираем подходящую стратегию
         for strategy in self.strategies:
             if strategy.should_apply(bomber):
-                bomber_move = strategy.execute(bomber)
+                # Передаем used_obstacles только в ObstacleHuntingStrategy
+                if isinstance(strategy, ObstacleHuntingStrategy):
+                    bomber_move = strategy.execute(bomber, used_obstacles)
+                else:
+                    bomber_move = strategy.execute(bomber)
+                
                 # Для стратегии самоуничтожения ставим бомбы даже без движения
                 if isinstance(strategy, SelfDestructionStrategy):
                     # Принудительно размещаем бомбу, если возможно
-                    if self.validator.can_place_bomb(bomber):
+                    # В этой стратегии нет движения, поэтому final_position = bomber['pos']
+                    final_position = bomber['pos']
+                    if self.validator.can_place_bomb(bomber, final_position):
                         bomber_move['bombs'].append(bomber['pos'])
                 else:
                     # Для остальных стратегий используем стандартную логику

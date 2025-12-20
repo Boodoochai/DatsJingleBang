@@ -30,22 +30,30 @@ class ObstacleHuntingStrategy(MoveStrategy):
     
     def should_apply(self, bomber: Dict[str, Any]) -> bool:
         """
-        Проверяет, есть ли препятствия на карте.
+        Проверяет, есть ли достаточно препятствий на карте.
+        
+        Стратегия применяется только если количество препятствий >= количеству бомберов,
+        чтобы каждый бомбер мог выбрать себе уникальную цель.
         
         Args:
             bomber: Словарь с данными бомбера
         
         Returns:
-            True если есть препятствия, False иначе
+            True если есть достаточно препятствий, False иначе
         """
-        return len(self.game_state.obstacles) > 0
+        return len(self.game_state.obstacles) >= len(self.game_state.bombers)
     
-    def execute(self, bomber: Dict[str, Any]) -> Dict[str, Any]:
+    def execute(self, bomber: Dict[str, Any], used_obstacles: set = None) -> Dict[str, Any]:
         """
         Выполняет стратегию охоты на препятствия.
         
+        Использует used_obstacles для координации целей между бомберами,
+        чтобы несколько бомберов не выбирали один и тот же ящик.
+        
         Args:
             bomber: Словарь с данными бомбера
+            used_obstacles: Множество координат препятствий (x, y), уже выбранных другими бомберами.
+                          Будет обновлено при выборе цели.
         
         Returns:
             Словарь с move бомбера
@@ -55,6 +63,10 @@ class ObstacleHuntingStrategy(MoveStrategy):
         
         if not bomber.get('can_move', True):
             return bomber_move
+        
+        # Инициализируем used_obstacles, если не передан
+        if used_obstacles is None:
+            used_obstacles = set()
         
         # Создаем словарь game_state для передачи в direction_manager
         game_state_dict = {
@@ -67,12 +79,14 @@ class ObstacleHuntingStrategy(MoveStrategy):
         }
         
         # Получаем направления, отсортированные по приоритету для охоты на препятствия
+        # Исключаем уже использованные препятствия
         sorted_directions = self.direction_manager.get_obstacle_directions_sorted(
             bomber['pos'],
             self.game_state.obstacles,
             self.game_state.walls,
             self.game_state.get_bomb_cells(),
-            game_state_dict
+            game_state_dict,
+            used_obstacles
         )
         
         # Перемешиваем направления для разнообразия (как в оригинале)
@@ -90,9 +104,12 @@ class ObstacleHuntingStrategy(MoveStrategy):
                 bomber_move['path'] = [[target_x, target_y]]
                 move_made = True
                 
-                # В оригинале здесь изменялись obstacles и walls
-                # В ООП версии мы не изменяем состояние напрямую
-                # Это можно сделать через game_state, если нужно
+                # Добавляем выбранное препятствие в used_obstacles
+                # obstacle_point - это координаты выбранного препятствия [x, y]
+                if obstacle_point and obstacle_point != [-1, -1]:
+                    used_obstacles.add((obstacle_point[0], obstacle_point[1]))
+                
                 break
         
         return bomber_move
+

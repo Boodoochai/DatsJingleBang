@@ -4,7 +4,8 @@ from collections import deque
 from typing import Optional, List, Tuple, Dict, Any
 
 
-def find_nearest_obstacle_distance(cell: List[int], game_data: Dict[str, Any]):
+def find_nearest_obstacle_distance(cell: List[int], game_data: Dict[str, Any], 
+                                    excluded_obstacles: set = None):
     """
     Находит расстояние от заданной клетки до ближайшего препятствия (obstacle)
     используя алгоритм поиска в ширину (BFS).
@@ -19,15 +20,31 @@ def find_nearest_obstacle_distance(cell: List[int], game_data: Dict[str, Any]):
             - arena: словарь с:
                 - walls: список координат неразрушаемых стен [[x1, y1], [x2, y2], ...]
                 - obstacles: список координат разрушаемых препятствий [[x1, y1], [x2, y2], ...]
+        excluded_obstacles: Множество координат препятствий (x, y), которые нужно исключить из поиска.
+                          Используется для координации целей между бомберами.
     
     Returns:
-        int: Расстояние до ближайшего препятствия (количество шагов)
-        None: Если препятствие не найдено
+        tuple: (distance, obstacle_point) где:
+            - distance: Расстояние до ближайшего препятствия (количество шагов) или 100000 если не найдено
+            - obstacle_point: Координаты найденного препятствия [x, y] или [-1, -1] если не найдено
     """
     x, y = cell[0], cell[1]
     map_size = game_data["map_size"]
     width, height = map_size[0], map_size[1]
     arena = game_data["arena"]
+    
+    # Инициализируем множество исключенных препятствий
+    if excluded_obstacles is None:
+        excluded_obstacles = set()
+    else:
+        # Преобразуем список координат в множество кортежей, если нужно
+        excluded_set = set()
+        for obs in excluded_obstacles:
+            if isinstance(obs, (list, tuple)) and len(obs) >= 2:
+                excluded_set.add((obs[0], obs[1]))
+            else:
+                excluded_set.add(obs)
+        excluded_obstacles = excluded_set
     
     # Получаем стены и препятствия
     walls = set()
@@ -40,11 +57,14 @@ def find_nearest_obstacle_distance(cell: List[int], game_data: Dict[str, Any]):
         for obstacle in arena["obstacles"]:
             obstacles.add((obstacle[0], obstacle[1]))
     
-    # Если препятствий нет, возвращаем None
+    # Исключаем препятствия из списка целей
+    obstacles = obstacles - excluded_obstacles
+    
+    # Если препятствий нет (или все исключены), возвращаем None
     if not obstacles:
         return None, [-1, -1]
     
-    # Если начальная клетка сама является препятствием, возвращаем 0
+    # Если начальная клетка сама является препятствием (и не исключена), возвращаем 0
     if (x, y) in obstacles:
         return 0, [x, y]
     
@@ -80,7 +100,7 @@ def find_nearest_obstacle_distance(cell: List[int], game_data: Dict[str, Any]):
             if (next_x, next_y) in walls:
                 continue
             
-            # Если нашли препятствие, возвращаем расстояние + 1
+            # Если нашли препятствие (и оно не исключено), возвращаем расстояние + 1
             if (next_x, next_y) in obstacles:
                 return distance + 1, [next_x, next_y]
             
@@ -88,7 +108,7 @@ def find_nearest_obstacle_distance(cell: List[int], game_data: Dict[str, Any]):
             visited.add((next_x, next_y))
             queue.append((next_x, next_y, distance + 1))
     
-    # Если препятствие не найдено (недостижимо из-за стен)
+    # Если препятствие не найдено (недостижимо из-за стен или все исключены)
     return 100000, [-1, -1]
 
 def is_cell_very_scary(x, y, bombs):

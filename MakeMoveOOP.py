@@ -6,7 +6,8 @@
 """
 
 from typing import Dict, Any
-from move_planning import MovePlanner, GameState
+from move_planning.move_planner import MovePlanner
+from move_planning.game_state import GameState
 
 
 def make_move_oop(game_state: Dict[str, Any]) -> Dict[str, Any]:
