@@ -63,16 +63,24 @@ class DirectionalMoveStrategy(MoveStrategy):
     
     def _get_bomber_index(self, bomber: Dict[str, Any]) -> int:
         """
-        Получает индекс бомбера k в списке bombers.
+        Получает индекс бомбера k в списке bombers, отсортированном по id.
+        
+        Сортировка по id гарантирует стабильную индексацию, чтобы каждый бомбер
+        всегда получал одно и то же направление, даже если порядок бомберов
+        в game_state меняется между ходами.
         
         Args:
             bomber: Словарь с данными бомбера
         
         Returns:
-            Индекс бомбера в списке bombers, или 0 если не найден
+            Индекс бомбера в отсортированном списке bombers, или 0 если не найден
         """
-        for i, b in enumerate(self.game_state.bombers):
-            if b.get('id') == bomber.get('id'):
+        # Сортируем бомберов по id для стабильной индексации
+        sorted_bombers = sorted(self.game_state.bombers, key=lambda b: b.get('id', ''))
+        
+        bomber_id = bomber.get('id')
+        for i, b in enumerate(sorted_bombers):
+            if b.get('id') == bomber_id:
                 return i
         return 0
     
