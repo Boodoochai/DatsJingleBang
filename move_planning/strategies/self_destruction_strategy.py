@@ -15,15 +15,20 @@ class SelfDestructionStrategy(MoveStrategy):
     
     def should_apply(self, bomber: Dict[str, Any]) -> bool:
         """
-        Проверяет, остался ли только один бомбер.
+        Проверяет, остался ли только один живой бомбер.
+        
+        Учитывает флаг 'alive' для каждого бомбера. Стратегия применяется,
+        если остался только один живой бомбер (включая текущего).
         
         Args:
             bomber: Словарь с данными бомбера
         
         Returns:
-            True если бомберов только один, False иначе
+            True если остался только один живой бомбер, False иначе
         """
-        return len(self.game_state.bombers) == 1
+        # Подсчитываем только живых бомберов
+        alive_bombers = [b for b in self.game_state.bombers if b.get('alive', True)]
+        return len(alive_bombers) == 1 and bomber.get('alive', True)
     
     def execute(self, bomber: Dict[str, Any]) -> Dict[str, Any]:
         """

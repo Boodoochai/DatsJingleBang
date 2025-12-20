@@ -79,13 +79,7 @@ class MovePlanner:
         Returns:
             Словарь с move бомбера или None если ход невозможен
         """
-        if not bomber.get('can_move', True):
-            # Если бомбер не может двигаться, всё равно создаём move для размещения бомбы
-            bomber_move = {'bombs': [], 'id': bomber['id'], 'path': []}
-            self.bomb_placer.place_bomb(bomber_move, bomber)
-            return bomber_move if bomber_move['bombs'] or bomber_move['path'] else None
-        
-        # Выбираем подходящую стратегию
+        # Проверяем стратегии (особенно SelfDestructionStrategy, которая не требует движения)
         for strategy in self.strategies:
             if strategy.should_apply(bomber):
                 # Передаем used_obstacles только в ObstacleHuntingStrategy
@@ -99,12 +93,20 @@ class MovePlanner:
                     # Принудительно размещаем бомбу, если возможно
                     # В этой стратегии нет движения, поэтому final_position = bomber['pos']
                     final_position = bomber['pos']
-                    if self.validator.can_place_bomb(bomber, final_position):
-                        bomber_move['bombs'].append(bomber['pos'])
+                    bomber_move['bombs'].append(bomber['pos'])
                 else:
-                    # Для остальных стратегий используем стандартную логику
-                    self.bomb_placer.place_bomb(bomber_move, bomber)
+                    # Для остальных стратегий используем стандартную логику размещения бомб
+                    # Но только если бомбер может двигаться
+                    if bomber.get('can_move', True):
+                        self.bomb_placer.place_bomb(bomber_move, bomber)
                 return bomber_move
+        
+        # Если никакая стратегия не применилась и бомбер не может двигаться,
+        # всё равно пытаемся разместить бомбу
+        if not bomber.get('can_move', True):
+            bomber_move = {'bombs': [], 'id': bomber['id'], 'path': []}
+            self.bomb_placer.place_bomb(bomber_move, bomber)
+            return bomber_move if bomber_move['bombs'] or bomber_move['path'] else None
         
         return None
 
