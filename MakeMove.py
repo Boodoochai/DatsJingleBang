@@ -108,7 +108,7 @@ def make_move(game_state):
         else:
             if not i['can_move']:
                 continue
-            rnx, rny = i['pos'][0] + random.randint(-6, 6), i['pos'][1] + random.randint(-6, 6)
+            rnx, rny = i['pos'][0] + random.randint(-8, 8), i['pos'][1] + random.randint(-8, 8)
             move['bombers'].append({'bombs': [], 'id': i['id'], 'path': []})
             x, y = i['pos'][0], i['pos'][1]
             while x != rnx and y != rny:
